@@ -1,10 +1,18 @@
+- title: Neuromancien
+  author: William Gibson
+  url: https://www.amazon.fr/Neuromancien-William-Gibson/dp/229030820X
+  started_at: 2026-12-03
+  finished: false
+  comment: "Le roman fondateur du cyberpunk. Case, un hacker déchu, se voit offrir une dernière mission dans un futur sombre dominé par les multinationales et les intelligences artificielles. Gibson y invente le cyberespace bien avant Internet, une vision étonnamment visionnaire."
+  grade:
+
 - title: La route de la servitude
   author: Friedrich A. Hayek
   url: https://www.amazon.fr/route-servitude-Friedrich-Hayek/dp/2130619533
   started_at: 2025-11-12
-  finished: false
-  comment:
-  grade:
+  finished: true
+  comment: "Écrit en pleine Seconde Guerre mondiale, Hayek montre comment la planification économique centralisée mène inévitablement à la perte des libertés individuelles. Un plaidoyer pour l'État de droit et le libre marché, toujours d'actualité face à l'expansion du pouvoir des États."
+  grade: 3
 
 - title: Rupture monetaire
   author: Lyn Alden
@@ -58,9 +66,9 @@
   author: Jocko Willink
   url: https://www.amazon.fr/Extreme-Ownership-U-S-Navy-SEALs/dp/B01CV2CKCA
   started_at: 2024-05-27
-  finished: false
-  comment:
-  grade:
+  finished: true
+  comment: "Deux anciens Navy SEALs tirent les leçons du champ de bataille en Irak pour les appliquer au leadership. Le principe central est simple, le leader est responsable de tout, sans excuses ni reproches. Une méthode concrète pour diriger une équipe et gagner en efficacité."
+  grade: 4
 
 - title: Hacke moi si tu peux
   author: Florent Curtet
