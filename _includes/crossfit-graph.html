@@ -105,3 +105,17 @@
 {% endif %}
 </details>
 {% endfor %}
+
+<script>
+  // On narrow screens the heatmap scrolls sideways: show the latest weeks first.
+  (function () {
+    function toEnd(details) {
+      var h = details.querySelector(".heatmap");
+      if (h) h.scrollLeft = h.scrollWidth;
+    }
+    document.querySelectorAll(".heatmap-year").forEach(function (d) {
+      if (d.open) toEnd(d);
+      d.addEventListener("toggle", function () { if (d.open) toEnd(d); });
+    });
+  })();
+</script>

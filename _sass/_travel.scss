@@ -128,3 +128,21 @@
   color: rgba(255, 255, 255, 0.75);
   font-variant-numeric: tabular-nums;
 }
+
+/* Mobile: two cards per row so the 14 photos don't make an endless column */
+@media (max-width: 600px) {
+  .travel-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: calc(var(--padding) * 0.8);
+  }
+
+  .travel-card-text {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 0.45rem 0.55rem;
+  }
+
+  .travel-card-title { font-size: 0.9rem; }
+  .travel-card-year { font-size: 0.7rem; }
+}

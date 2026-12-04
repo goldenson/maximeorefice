@@ -86,3 +86,35 @@
     color: var(--accent);
   }
 }
+/* Mobile: cover beside the text instead of below it */
+@media (max-width: 600px) {
+  .book-container {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 28px;
+  }
+
+  .book-item {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .book-container > .book-cover-link,
+  .book-item-cover {
+    flex: 0 0 64px;
+  }
+
+  .book-cover {
+    display: block;
+    width: 64px;
+    height: 100px;
+    object-fit: cover;
+
+    &:hover { transform: none; }
+  }
+
+  .book-comment { font-size: 14px; }
+}

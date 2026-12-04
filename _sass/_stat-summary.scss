@@ -76,3 +76,22 @@
   font-size: 0.85rem;
   color: var(--muted);
 }
+
+/* Mobile: the bars share the full width instead of overflowing */
+@media (max-width: 600px) {
+  .stat-years {
+    width: 100%;
+    gap: 0.35rem;
+
+    li {
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
+    }
+  }
+
+  .stat-years-name,
+  .stat-years-count {
+    font-size: 0.6rem;
+  }
+}
