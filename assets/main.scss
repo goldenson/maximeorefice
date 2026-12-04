@@ -306,13 +306,17 @@ hr {
   flex-flow: row wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding: 0.6rem 0;
+  gap: 0.25rem 1rem;
+  padding: 0.45rem 0;
   border-bottom: 1px solid var(--border);
 
   &:last-child {
     border-bottom: none;
   }
+}
+
+.post-list > .post-item {
+  margin: 0; /* minima's `.post-list > li` adds a 30px bottom margin */
 }
 
 .post-item-link {

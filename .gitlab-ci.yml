@@ -16,6 +16,8 @@ before_script:
 
 build_site:
   stage: build
+  variables:
+    GIT_DEPTH: "0"  # full history: jekyll-last-modified-at reads each file's last commit date
   script:
     - bundle exec jekyll build
   artifacts:
