@@ -38,11 +38,17 @@ The CrossFit training heatmap is driven by a SQLite database, not a YAML file:
 Standalone Ruby scripts, each a class configured entirely via `ENV` (loaded with `dotenv` locally, GitLab CI variables in CI):
 - `birthday_bot.rb` — reads `_data/_birthdays.yml`, posts daily/monthly birthday messages (`TELEGRAM_TOKEN`, `GROUP_ID`).
 - `crossfit_bot.rb` — interactive bot writing to `database.sqlite`.
-- `scripts/*.rb` are thin entrypoints wrapping the bot classes.
+- `scripts/*.rb` are thin entrypoints wrapping the bot classes, plus `scripts/publish_training_update.rb`, which commits a changed `database.sqlite` back to the default branch via the GitLab API (`GITLAB_PUSH_TOKEN`) with the message `update trainings`.
 
-`.gitlab-ci.yml` runs `birthday_job` only on `schedule` pipelines — never on push. It is a scheduled cron task, not part of building or deploying the site.
+## CI (`.gitlab-ci.yml`)
+- **On every push to the default branch (`master`)**: `build_site` runs `jekyll build`, then `deploy` runs `kamal deploy`. Pushing to `master` *is* deploying — there is no manual deploy step.
+- **Scheduled pipelines** never build or deploy. They run one task, selected by the `SCHEDULE_TASK` variable:
+  - `birthday_job` (default schedule) — `scripts/daily_birthday.rb`.
+  - `crossfit_job` (`SCHEDULE_TASK=crossfit`) — runs the CrossFit bot, then `publish_training_update.rb`. Its `update trainings` commit is a normal push, so it triggers a build + deploy.
+- Because the bot pushes to `master` on its own, `origin/master` often has `update trainings` commits you don't have locally: fetch/rebase before pushing.
 
 ## Deployment
+Normally automatic via CI on push to `master` (see above). What that pipeline does:
 - `bundle exec jekyll build` produces `_site/`.
 - The `Dockerfile` copies `_site/` into an `nginx` image.
 - **Kamal** (`config/deploy.yml`) deploys that image (`goldenson/maximeorefice`, pushed to the GitLab registry) to the production server with Let's Encrypt SSL. Secrets come from `.env` / `.kamal/secrets`.
