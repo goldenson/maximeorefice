@@ -21,6 +21,24 @@ title: Max's notes
   {% if topic_posts.size > 0 %}
 <section class="notes-group">
   <h2 id="{{ topic | slugify }}">{{ topic }}</h2>
+  {%- if topic == "Travel" -%}
+    {%- assign travel_cards = topic_posts | where_exp: "post", "post.image" -%}
+    {%- assign topic_posts = topic_posts | where_exp: "post", "post.image == nil" -%}
+  <ul class="travel-grid">
+    {% for post in travel_cards %}
+    <li>
+      <a class="travel-card" href="{{ post.url }}">
+        <img src="{{ post.image | relative_url }}" alt="" loading="lazy" decoding="async">
+        <span class="travel-card-text">
+          <span class="travel-card-title">{{ post.title }}</span>
+          <span class="travel-card-year">{{ post.date | date: "%Y" }}</span>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {%- endif -%}
+  {% if topic_posts.size > 0 %}
   <ul class="post-list">
     {% for post in topic_posts %}
       {%- assign read_time = post.content | number_of_words | divided_by: 200 | plus: 1 -%}
@@ -33,6 +51,7 @@ title: Max's notes
     </li>
     {% endfor %}
   </ul>
+  {% endif %}
 </section>
   {% endif %}
 {% endfor %}
