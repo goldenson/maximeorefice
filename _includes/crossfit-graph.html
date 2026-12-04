@@ -1,13 +1,30 @@
 {% assign today = site.time | date: "%Y-%m-%d" %}
+{% assign day_names = "lun.,mar.,mer.,jeu.,ven.,sam.,dim." | split: "," %}
+{% assign month_names = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," %}
 {% assign training_by_years = site.data.trainings | group_by_exp: "training", "training.date | date: '%Y'" %}
 
 {% for year in training_by_years %}
 {% assign showup_trainings = year.items | where: "showup", 1 %}
+{% assign showups = showup_trainings | size %}
+
+{% comment %} Jours écoulés (hors jours à venir) pour l'assiduité ; séries hebdo calculées par _plugins/training_stats.rb {% endcomment %}
+{% assign elapsed = 0 %}
+{% for training in year.items %}{% if training.date <= today %}{% assign elapsed = elapsed | plus: 1 %}{% endif %}{% endfor %}
+{% assign stats = site.data.training_stats %}
+{% assign rate = showups | times: 100 | divided_by: elapsed %}
+{% assign per_week = showups | times: 7.0 | divided_by: elapsed | round: 1 | replace: ".", "," %}
+
 <details class="heatmap-year"{% if forloop.first %} open{% endif %}>
   <summary>
     <span class="heatmap-year-name">{{ year.name }}</span>
-    <span class="heatmap-year-count">{{ showup_trainings | size }} entrainements</span>
+    <span class="heatmap-year-count">{{ showups }} entraînements</span>
   </summary>
+  <dl class="heatmap-stats">
+    <div><dt>Assiduité</dt><dd>{{ rate }}&nbsp;%</dd></div>
+    <div><dt>Par semaine</dt><dd>{{ per_week }}</dd></div>
+    <div><dt title="Semaines d’affilée avec au moins {{ stats.goal }} séances">Meilleure série</dt><dd>{{ stats.years[year.name].best_streak }}&nbsp;sem.</dd></div>
+    {% if forloop.first %}<div><dt title="Semaines d’affilée avec au moins {{ stats.goal }} séances">Série en cours</dt><dd>{{ stats.current_streak }}&nbsp;sem.</dd></div>{% endif %}
+  </dl>
 <div class="heatmap">
   <div class="heatmap-months">
     <span>Jan</span><span>Fev</span><span>Mar</span><span>Avr</span><span>Mai</span><span>Juin</span><span>Juil</span><span>Aou</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
@@ -31,7 +48,10 @@
       {% assign week_of_year = day_of_year | minus: 1 | plus: jan1_offset | divided_by: 7 | plus: 1 %}
 
       <!-- Affiche un carré pour chaque jour -->
-      <div class="heatmap-day intensity-{{ training.showup }}{% if training.date > today %} future{% endif %}" title="{{ training.date }}"
+      {% assign month_index = training.date | date: "%m" | plus: -1 %}
+      {% assign day_index = day_of_week | minus: 1 %}
+      {% capture tip %}{{ day_names[day_index] }} {{ training.date | date: "%-d" }} {{ month_names[month_index] }} · {% if training.date > today %}à venir{% elsif training.showup == 1 %}✓ entraînement{% else %}repos{% endif %}{% endcapture %}
+      <div class="heatmap-day intensity-{{ training.showup }}{% if training.date > today %} future{% endif %}" data-tip="{{ tip }}" aria-label="{{ tip }}"
         style="grid-column: {{ week_of_year }}; grid-row: {{ day_of_week }};">
       </div>
       {% endfor %}
