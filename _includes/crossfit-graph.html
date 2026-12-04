@@ -23,8 +23,11 @@
     </div>
     <div class="heatmap-cells">
       {% for training in year.items %}
-      {% assign day_of_week = training.date | date: "%u" %} <!-- 1 = lundi, 7 = dimanche -->
-      {% assign week_of_year = training.date | date: "%V" %} <!-- Numéro de la semaine -->
+      {% assign day_of_week = training.date | date: "%u" | plus: 0 %} <!-- 1 = lundi, 7 = dimanche -->
+      {% assign day_of_year = training.date | date: "%j" | plus: 0 %}
+      <!-- Colonne = semaine dans l'année civile (pas ISO, qui déborde sur l'année voisine) -->
+      {% assign jan1_offset = day_of_week | minus: day_of_year | modulo: 7 %}
+      {% assign week_of_year = day_of_year | minus: 1 | plus: jan1_offset | divided_by: 7 | plus: 1 %}
 
       <!-- Affiche un carré pour chaque jour -->
       <div class="heatmap-day intensity-{{ training.showup }}" title="{{ training.date }}"
