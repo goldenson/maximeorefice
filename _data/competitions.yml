@@ -1,0 +1,57 @@
+# CrossFit Opens and races, shown under each year's heatmap (_includes/crossfit-graph.html).
+# type: race for non-Open events (default: open, labelled "Open <name>").
+# score: list of values, joined with " · ". Omit it when there is no score.
+
+"2026":
+  - name: "26.1"
+    url: https://games.crossfit.com/workouts/open/2026/1
+    score: ["242"]
+  - name: "26.2"
+    url: https://games.crossfit.com/workouts/open/2026/2
+    score: ["118"]
+  - name: "26.3"
+    url: https://games.crossfit.com/workouts/open/2026/3
+    score: ["194"]
+  - name: Spartan Sainte-Croix
+    type: race
+    url: https://ch.spartan.com/fr/races/sainte-croix-26
+
+"2025":
+  - name: "25.1"
+    url: https://games.crossfit.com/workouts/open/2025/1
+    score: ["196"]
+  - name: "25.2"
+    url: https://games.crossfit.com/workouts/open/2025/2
+    score: ["166"]
+  - name: "25.3"
+    url: https://games.crossfit.com/workouts/open/2025/3
+    score: ["18'15"]
+  - name: Spartan Verbier
+    type: race
+    url: https://ch.spartan.com/fr/races/verbier25
+
+"2024":
+  - name: "24.1"
+    url: https://games.crossfit.com/workouts/open/2024/1
+    score: ["10'20"]
+  - name: "24.2"
+    url: https://games.crossfit.com/workouts/open/2024/2
+    score: ["8 rounds", "490"]
+  - name: "24.3"
+    url: https://games.crossfit.com/workouts/open/2024/3
+    score: ["6 rounds", "104"]
+  - name: Spartan Verbier
+    type: race
+    url: https://ch.spartan.com/fr/races/verbier
+
+"2023":
+  - name: "23.1"
+    url: https://www.crossfit.com/23-1-lesson-plan-by-crossfit-affiliate-programming
+    score: ["117 rep + 85 Thruster"]
+  - name: "23.2"
+    url: https://www.crossfit.com/23-2-class-plan-by-crossfit-affiliate-programming
+
+"2022":
+  - name: "22.1"
+    url: https://games.crossfit.com/workouts/open/2022/1
+    score: ["8 rounds"]

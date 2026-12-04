@@ -3,6 +3,30 @@
 {% assign month_names = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," %}
 {% assign training_by_years = site.data.trainings | group_by_exp: "training", "training.date | date: '%Y'" %}
 
+{% comment %} Résumé : total depuis le début + barres par année {% endcomment %}
+{% assign total = site.data.trainings | where: "showup", 1 | size %}
+{% assign first_year = training_by_years | last %}
+{% assign max_year = 0 %}
+{% for year in training_by_years %}{% assign n = year.items | where: "showup", 1 | size %}{% if n > max_year %}{% assign max_year = n %}{% endif %}{% endfor %}
+{% assign years_oldest_first = training_by_years | reverse %}
+<div class="training-summary">
+  <div class="training-total">
+    <span class="training-total-number">{{ total }}</span>
+    <span class="training-total-label">entraînements depuis {{ first_year.name }}</span>
+  </div>
+  <ol class="training-years" aria-label="Entraînements par année">
+    {% for year in years_oldest_first %}
+    {% assign n = year.items | where: "showup", 1 | size %}
+    {% assign pct = n | times: 100 | divided_by: max_year %}
+    <li>
+      <span class="training-years-count">{{ n }}</span>
+      <span class="training-years-bar" style="height: calc({{ pct }} * 0.035rem);"></span>
+      <span class="training-years-name">{{ year.name }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+</div>
+
 {% for year in training_by_years %}
 {% assign showup_trainings = year.items | where: "showup", 1 %}
 {% assign showups = showup_trainings | size %}
@@ -58,5 +82,26 @@
     </div>
   </div>
 </div>
+{% assign competitions = site.data.competitions[year.name] %}
+{% if competitions %}
+<div class="heatmap-competitions">
+  <h4>Compétitions</h4>
+  <ul>
+    {% for event in competitions %}
+    <li>
+      <a class="competition competition-{{ event.type | default: 'open' }}" href="{{ event.url }}" target="_blank" rel="noopener">
+        {% if event.type == "race" %}
+        <span class="competition-label">Course</span>
+        <span class="competition-value">{{ event.name }}</span>
+        {% else %}
+        <span class="competition-label">Open {{ event.name }}</span>
+        {% if event.score %}<span class="competition-value">{{ event.score | join: " · " }}</span>{% endif %}
+        {% endif %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
 </details>
 {% endfor %}
