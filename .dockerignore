@@ -4,3 +4,4 @@
 *
 # Allow build folder
 !/_site
+!/config/nginx.conf

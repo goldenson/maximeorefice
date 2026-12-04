@@ -1,31 +1,32 @@
 ---
 ---
-const CACHE_NAME = 'maximeorefice-{{ site.time | date: "%s" }}';
+const VERSION = '{{ site.time | date: "%s" }}';
+const CACHE_NAME = 'maximeorefice-' + VERSION;
 
 const PRECACHE_URLS = [
   '/',
   '/notes/',
   '/livres/',
   '/offline/',
-  '/assets/main.css',
-  '/assets/darkmode.js',
-  '/assets/header.js',
-  '/assets/lazyload.js',
-  '/assets/tables.js',
-  '/assets/reading-progress.js',
-  '/assets/books-pagination.js',
+  // Same ?v= URLs the pages use (see _includes/head.html, _layouts/default.html).
+  // Never precache the bare /assets/main.css: Cloudflare may still hold an older copy of it.
+  '/assets/main.css?v=' + VERSION,
+  '/assets/darkmode.js?v=' + VERSION,
+  '/assets/header.js?v=' + VERSION,
+  '/assets/lazyload.js?v=' + VERSION,
+  '/assets/tables.js?v=' + VERSION,
+  '/assets/reading-progress.js?v=' + VERSION,
+  '/assets/books-pagination.js?v=' + VERSION,
   '/assets/fonts/atkinson-bold.woff',
   '/assets/fonts/atkinson-regular.woff',
   {% for post in site.posts %}'{{ post.url }}',
   {% endfor %}
 ];
 
-// Strip cache-busting query strings from asset URLs so ?v=... doesn't create duplicates
+// Keep the full URL, ?v=... included: each build's assets are distinct entries, so a
+// page can never be paired with another build's CSS/JS. Old caches are dropped on activate.
 function cacheUrl(request) {
-  const url = new URL(request.url);
-  return url.search && url.pathname.startsWith('/assets/')
-    ? url.origin + url.pathname
-    : url.href;
+  return request.url;
 }
 
 self.addEventListener('install', event => {
