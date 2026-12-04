@@ -1,3 +1,4 @@
+{% assign today = site.time | date: "%Y-%m-%d" %}
 {% assign training_by_years = site.data.trainings | group_by_exp: "training", "training.date | date: '%Y'" %}
 
 {% for year in training_by_years %}
@@ -30,7 +31,7 @@
       {% assign week_of_year = day_of_year | minus: 1 | plus: jan1_offset | divided_by: 7 | plus: 1 %}
 
       <!-- Affiche un carré pour chaque jour -->
-      <div class="heatmap-day intensity-{{ training.showup }}" title="{{ training.date }}"
+      <div class="heatmap-day intensity-{{ training.showup }}{% if training.date > today %} future{% endif %}" title="{{ training.date }}"
         style="grid-column: {{ week_of_year }}; grid-row: {{ day_of_week }};">
       </div>
       {% endfor %}
