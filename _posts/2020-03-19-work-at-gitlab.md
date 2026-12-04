@@ -2,6 +2,7 @@
 layout: post
 title: "🦊 Work at GitLab"
 topic: "Career & Work"
+language: en
 date: 2020-03-19
 ---
 

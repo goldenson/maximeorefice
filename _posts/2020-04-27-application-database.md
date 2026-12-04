@@ -2,6 +2,7 @@
 layout: post
 title: "🐘 Application Database"
 topic: "Tech & Dev"
+language: en
 date: 2020-04-27
 ---
 

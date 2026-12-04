@@ -2,6 +2,7 @@
 layout: post
 title: "✍️ Conference lessons"
 topic: "Career & Work"
+language: en
 date: 2018-09-18
 image: "/assets/images/posts/parisrb2018.jpg"
 ---

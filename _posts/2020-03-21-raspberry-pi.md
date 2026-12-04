@@ -2,6 +2,7 @@
 layout: post
 title: "🍇 Raspberry Pi"
 topic: "Tech & Dev"
+language: en
 date: 2020-03-21
 ---
 

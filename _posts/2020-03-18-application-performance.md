@@ -2,6 +2,7 @@
 layout: post
 title: "⚡️ Application Performance"
 topic: "Tech & Dev"
+language: en
 date: 2020-03-18
 ---
 

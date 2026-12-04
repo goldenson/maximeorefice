@@ -351,6 +351,13 @@ hr {
   }
 }
 
+.notes-toc-count {
+  margin-left: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .notes-group h2 {
   margin-bottom: calc(var(--padding) * 1.5);
 }

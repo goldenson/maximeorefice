@@ -2,6 +2,7 @@
 layout: post
 title: "🌱 Career Growth"
 topic: "Career & Work"
+language: en
 date: 2020-04-01
 ---
 

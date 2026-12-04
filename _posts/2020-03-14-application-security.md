@@ -2,6 +2,7 @@
 layout: post
 title: "🔒 Application Security"
 topic: "Tech & Dev"
+language: en
 date: 2020-03-14
 ---
 

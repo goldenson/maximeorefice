@@ -2,6 +2,7 @@
 layout: post
 title: "🌝 Remote Work"
 topic: "Career & Work"
+language: en
 date: 2020-03-15
 ---
 

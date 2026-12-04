@@ -1,26 +1,31 @@
 ---
 layout: post
 permalink: /notes/
-title: Max's notes
+title: Notes de Max
 ---
 
 {%- assign date_format = site.minima.date_format | default: "%Y-%m-%d" -%}
-{%- assign topics = "Travel|Career & Work|Money & Finance|Tech & Dev|Health & Sports|Life & Personal" | split: "|" -%}
+{%- comment -%} "valeur du front matter (topic):libellé affiché" {%- endcomment -%}
+{%- assign topics = "Travel:Voyages|Career & Work:Carrière & Travail|Money & Finance:Argent & Finance|Tech & Dev:Tech & Dev|Health & Sports:Santé & Sport|Life & Personal:Vie & Perso" | split: "|" -%}
 
 <nav class="notes-toc" aria-label="Catégories">
-  {% for topic in topics %}
+  {% for entry in topics %}
+    {%- assign topic = entry | split: ":" | first -%}
+    {%- assign label = entry | split: ":" | last -%}
     {%- assign topic_posts = site.posts | where: "topic", topic -%}
     {% if topic_posts.size > 0 %}
-  <a href="#{{ topic | slugify }}">{{ topic }}</a>
+  <a href="#{{ label | slugify }}">{{ label }} <span class="notes-toc-count">{{ topic_posts.size }}</span></a>
     {% endif %}
   {% endfor %}
 </nav>
 
-{% for topic in topics %}
+{% for entry in topics %}
+  {%- assign topic = entry | split: ":" | first -%}
+  {%- assign label = entry | split: ":" | last -%}
   {%- assign topic_posts = site.posts | where: "topic", topic -%}
   {% if topic_posts.size > 0 %}
 <section class="notes-group">
-  <h2 id="{{ topic | slugify }}">{{ topic }}</h2>
+  <h2 id="{{ label | slugify }}">{{ label }}</h2>
   {%- if topic == "Travel" -%}
     {%- assign travel_cards = topic_posts | where_exp: "post", "post.image" -%}
     {%- assign topic_posts = topic_posts | where_exp: "post", "post.image == nil" -%}
@@ -46,7 +51,7 @@ title: Max's notes
       <a class="post-item-link" href="{{ post.url }}">{{ post.title }}</a>
       <span class="post-item-meta">
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time>
-        · {{ read_time }} min{% if post.language == "fr" %} · 🇫🇷{% endif %}
+        · {{ read_time }} min{% if post.language == "en" %} · <span title="En anglais">🇬🇧</span>{% endif %}
       </span>
     </li>
     {% endfor %}

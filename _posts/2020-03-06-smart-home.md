@@ -2,6 +2,7 @@
 layout: post
 title: "🤖 Smart Home"
 topic: "Tech & Dev"
+language: en
 date: 2020-03-06
 ---
 
