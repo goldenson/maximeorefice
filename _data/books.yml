@@ -2,7 +2,7 @@
   author: William Gibson
   url: https://www.amazon.fr/Neuromancien-William-Gibson/dp/229030820X
   started_at: 2026-12-03
-  finished: false
+  finished_at:
   comment: "Le roman fondateur du cyberpunk. Case, un hacker déchu, se voit offrir une dernière mission dans un futur sombre dominé par les multinationales et les intelligences artificielles. Gibson y invente le cyberespace bien avant Internet, une vision étonnamment visionnaire."
   grade:
 
@@ -10,7 +10,7 @@
   author: Friedrich A. Hayek
   url: https://www.amazon.fr/route-servitude-Friedrich-Hayek/dp/2130619533
   started_at: 2025-11-12
-  finished: true
+  finished_at: 2026-12-03
   comment: "Écrit en pleine Seconde Guerre mondiale, Hayek montre comment la planification économique centralisée mène inévitablement à la perte des libertés individuelles. Un plaidoyer pour l'État de droit et le libre marché, toujours d'actualité face à l'expansion du pouvoir des États."
   grade: 3
 
@@ -18,7 +18,7 @@
   author: Lyn Alden
   url: https://www.amazon.fr/Rupture-monetaire-Pourquoi-defaillant-lameliorer/dp/9916749612
   started_at: 2025-10-13
-  finished: true
+  finished_at: 2025-11-12
   comment: "Lyn Alden dissèque la monnaie via la technologie : les devises nationales se dévaluent et enferment les populations. Bitcoin rééquilibre les pouvoirs et rend l’épargne globale possible, avec des faits historiques clairs."
   grade: 5
 
@@ -26,7 +26,7 @@
   author: Xavier Niel
   url: https://www.amazon.fr/Une-sacree-envie-foutre-bordel/dp/2080452142
   started_at: 2025-03-03
-  finished: true
+  finished_at: 2025-03-27
   comment: "Xavier Niel revient sur son parcours hors du commun et son état d'esprit rebelle. Un livre qui illustre sa vision de l'entrepreneuriat, de l'innovation et de la prise de risque. À lire pour comprendre comment il a bousculé les règles du jeu."
   grade: 3
 
@@ -34,7 +34,7 @@
   author: MJ DeMarco
   url: https://www.amazon.fr/Lautoroute-millionnaire-craquez-richesse-vivez/dp/B0CJXZRBCN
   started_at: 2025-02-17
-  finished: true
+  finished_at: 2025-03-02
   comment: MJ DeMarco démonte les idées classiques sur la richesse, travailler dur et attendre 40 ans pour être riche, c'est la "voie lente". Il propose une alternative, l'autoroute, en créant de la valeur à grande échelle pour accélérer le processus.
   grade: 5
 
@@ -42,7 +42,7 @@
   author: Novak Djokovic
   url: https://www.amazon.fr/Service-gagnant-Novak-DJOKOVIC/dp/2221140672
   started_at: 2025-02-01
-  finished: true
+  finished_at: 2025-02-13
   comment: En éliminant le gluten Djokovic est devenu numéro 1 mondial et a transformé sa carrière, améliorant sa condition physique et ses performances sur le court. Il nous partage son expérience incluant des conseils alimentaires, des recettes et des exercices pour aider chacun à atteindre une forme physique et mentale optimale.
   grade: 5
 
@@ -50,7 +50,7 @@
   author: Jeff Booth
   url: https://www.amazon.fr/Prix-Demain-Pourquoi-d%C3%A9flation-abondant/dp/9916697434
   started_at: 2024-07-20
-  finished: true
+  finished_at: 2024-08-02
   comment: Comment les innovations technologiques, notamment dans les domaines de l'intelligence artificielle et des biotechnologies, transformeront l'économie et la société. L'auteur met en garde contre les inégalités croissantes et l'importance de réguler ces avancées pour un futur équitable et prospère.
   grade: 1
 
@@ -58,7 +58,7 @@
   author: Andreas M. Antonopoulos
   url: https://www.amazon.fr/Linternet-largent-Andreas-M-Antonopoulos/dp/2856083390
   started_at: 2024-07-14
-  finished: true
+  finished_at: 2024-08-02
   comment: La blockchain et les cryptomonnaies redéfinissent les systèmes financiers traditionnels. L'auteur discute des avantages, comme la transparence et la décentralisation, tout en abordant les défis de régulation et de sécurité.
   grade: 5
 
@@ -66,7 +66,7 @@
   author: Jocko Willink
   url: https://www.amazon.fr/Extreme-Ownership-U-S-Navy-SEALs/dp/B01CV2CKCA
   started_at: 2024-05-27
-  finished: true
+  finished_at: 2026-12-03
   comment: "Deux anciens Navy SEALs tirent les leçons du champ de bataille en Irak pour les appliquer au leadership. Le principe central est simple, le leader est responsable de tout, sans excuses ni reproches. Une méthode concrète pour diriger une équipe et gagner en efficacité."
   grade: 4
 
@@ -74,7 +74,7 @@
   author: Florent Curtet
   url: https://www.amazon.fr/Hacke-moi-peux-Memoires-cyberpirate-repenti/dp/2749174724
   started_at: 2024-05-08
-  finished: true
+  finished_at: 2024-05-15
   comment: Mémoires d'un cyberpirate repenti enfant génial et hyperactif, Florent pourrait tenir le premier rôle du film Arrête-moi si tu peux. Un des hackers français les plus infatigables du XXIe siècle.
   grade: 2
 
@@ -82,7 +82,7 @@
   author: Eric Larcheveque
   url: https://www.amazon.fr/Entreprendre-pour-%C3%AAtre-libre-histoire/dp/2359852272
   started_at: 2024-04-20
-  finished: true
+  finished_at: 2024-04-29
   comment: La vie de cette entrepreneur est assez incroyable, de joueur de poker à investisseur immobilier en Lettonie à Ledger. Eric nous montre la voie de la liberté à travers des années de sacrifices et problèmes à résoudre. Une belle histoire bien raconté et sans prétention.
   grade: 5
 
@@ -90,7 +90,7 @@
   author: Walter Isaacson
   url: https://www.amazon.fr/Elon-Musk-Walter-Isaacson/dp/2213722315
   started_at: 2023-11-27
-  finished: true
+  finished_at: 2024-04-29
   comment: La vision d'Elon en a fait aujourd'hui le plus grand entrepreneur de notre époque. Tout ses projets convergent à un seul but, sauver l'espèce humaine. Ce livre est rempli d'anecdote illustrant la folie de ce génie qui devoue corps et âmes a ses projets.
   grade: 3
 
@@ -98,7 +98,7 @@
   author: David Goggins
   url: https://www.amazon.fr/Plus-rien-pourra-blesser-Ma%C3%AEtrisez/dp/2377530672
   started_at: 2023-10-10
-  finished: true
+  finished_at: 2023-10-20
   comment: Goggins inspire les gens à dépasser leurs limites (règle des 40%). Il trouve son bonheur dans la douleur en maîtrisant son esprit et en défiant les probabilités de sa propre vie. Son histoire est extraordinaire, et sa capacité à surmonter d'immenses défis est vraiment impressionnante.
   grade: 4
 
@@ -106,7 +106,7 @@
   author: Vijay Boyapati
   url: https://www.amazon.fr/scenario-optimiste-pour-bitcoin/dp/9916697345/
   started_at: 2023-09-27
-  finished: true
+  finished_at: 2023-09-30
   comment: Une bonne introduction pour les débutants sur comment fonctionne bitcoin et à quoi sert-il. L'auteur résume très bien les différents arguments en faveur de Bitcoin et les critiques à son égard.
   grade: 4
 
@@ -114,7 +114,7 @@
   author: Knut Svanholm
   url: https://www.amazon.fr/Bitcoin-Everything-divided-21-million/dp/9916697310
   started_at: 2023-09-11
-  finished: true
+  finished_at: 2023-09-27
   comment: Cet ancien capitaine explore la relation que nous avons avec le temps et l'argent de manière philosophique. Une bonne lecture qui met en lumière les problèmes de notre société lié à l'argent et comment bitcoin peut nous aider à construire un meilleur futur pour nos enfants.
   grade: 4
 
@@ -122,7 +122,7 @@
   author: Anthony Bourbon
   url: https://www.amazon.fr/Forcez-votre-destin-Resilience-ambition/dp/2749949548
   started_at: 2023-07-17
-  finished: true
+  finished_at: 2023-07-18
   comment: Une belle réussite inspirante, Anthony nous décrit sa manière de vivre ainsi que ses idées. Il veut secouer le système pour remettre la méritocratie au coeur de la société. Car chaque femme et chaque homme a un potentiel insoupçonné pour forcer son destin et changer le monde.
   grade: 5
 
@@ -130,7 +130,7 @@
   author: Sahil Lavingia
   url: https://www.amazon.fr/Minimalist-Entrepreneur-Great-Founders-English-ebook/dp/B08V52DP47
   started_at: 2023-06-20
-  finished: true
+  finished_at: 2023-07-07
   comment: Il faut être rentable dès le premier jour, car la rentabilité est l'oxygène des entreprises. Construis une communauté, fais le plus petit MVP, vends à 100 clients, sois toi même et grandi avec ton business.
   grade: 3
 
@@ -138,15 +138,15 @@
   author: Michaël Ferrari
   url: https://www.amazon.fr/Par-ici-sortie-Developpez-intelligence/dp/2379352747
   started_at: 2023-06-11
-  finished: true
+  finished_at: 2023-06-20
   comment: "Michaël nous donne les clés de sa réussite afin d'accèdes à l'indépendance financière. Il raconte les pilliers qu'il a utilisé afin d'être libre de son temps: Immobilier, Bourse et Entreprenariat. L'idée est de générer plusieurs sources de revenus qui couvrent 5 fois nos besoins mensuels."
   grade: 3
 
 - title: Engineering Management for the Rest of Us
   author: Sarah Drasner
   url: https://www.amazon.fr/Engineering-Management-Rest-Sarah-Drasner/dp/B0BHX6NLGZ
-  started_at: 2023-04-27
-  finished: true
+  started_at: 2023-03-27
+  finished_at: 2023-04-19
   comment: Ce livre explique les principes fondamentaux de la gestion d'équipe d'ingénieurs, en se concentrant sur des sujets tels que la communication, le leadership, la gestion des conflits et la prise de décision.
   grade: 3
 
@@ -154,7 +154,7 @@
   author: Matthieu Ricard
   url: https://www.amazon.fr/LArt-meditation-Matthieu-RICARD-ebook/dp/B005SELQW4
   started_at: 2022-06-05
-  finished: true
+  finished_at: 2022-06-07
   comment: L'auteur nous prend par la main pour nous enseigner de manière simple différentes méthodes pour apprendre à méditer et parvenir progressivement à devenir un meilleur nous-même.
   grade: 2
 
@@ -162,7 +162,7 @@
   author: Maud Ankaoua
   url: https://www.amazon.fr/Kilometre-zero/dp/B08BWWMNPZ
   started_at: 2022-07-03
-  finished: true
+  finished_at: 2022-08-05
   comment: Un bon livre qui nous fait voyager à l'autre bout du monde au Népal afin de prendre de conscience des choses importantes. La vie ne résume pas au métro boulot dodo, il faut apprendre à vivre l'instant présent et écouter son coeur et ses émotions.
   grade: 3
 
@@ -170,7 +170,7 @@
   author: David St-Onge
   url: https://www.amazon.fr/Tout-sur-Bitcoin-comprendre-lutiliser/dp/2856083714
   started_at: 2022-04-02
-  finished: true
+  finished_at: 2022-04-03
   comment: Un livre accessible aux débutants qui permet de mieux comprendre comment fonctionne Bitcoin. L'auteur nous explique les fondamentaux sans tomber dans l'hyper technique. Une référence pour tout bitcoiner francophone.
   grade: 5
 
@@ -178,7 +178,7 @@
   author: Andreas Antonopoulos
   url: https://www.amazon.fr/Au-coeur-Bitcoin-Programmer-Blockchain/dp/2412037450
   started_at: 2022-03-27
-  finished: true
+  finished_at: 2022-04-26
   comment: Un livre très technique qui explique en profondeur comment fonctionne bitcoin. C'est un livre destiné aux programmeurs qui souhaitent développer des applications sur bitcoin.
   grade: 4
 
@@ -186,7 +186,7 @@
   author: Don Miguel Ruiz
   url: https://www.amazon.fr/quatre-accords-tolteques-liberte-personnelle/dp/2889116549
   started_at: 2022-09-17
-  finished: true
+  finished_at: 2022-09-20
   comment: Que ta parole soit impeccable. N'en fais pas une affaire personnelle. Ne fais pas de suppositions. Fais de ton mieux. Voilà les 4 principes de vie que Miguel nous explique dans ce livre. Une bonne lecture agréable sur des principes simples et puissants.
   grade: 4
 
@@ -194,7 +194,7 @@
   author: Gary Keller
   url: https://www.amazon.fr/s?k=The+One+Thing+Gary+Keller
   started_at: 2022-05-24
-  finished: true
+  finished_at: 2022-06-04
   comment: "Gary nous explique dans sa méthodoligie de travail qui consiste à se poser la question suivante: quelle est LA chose essentielle à faire, de telle sorte qu'en la faisant tout le reste sera facile ou non nécessaire pour atteindre mon objectif ?"
   grade: 3
 
@@ -202,7 +202,7 @@
   author: Zlatan Ibrahimovic
   url: https://www.amazon.fr/Adrenaline-Tout-que-jamais-raconte/dp/2080270524
   started_at: 2022-02-08
-  finished: true
+  finished_at: 2022-02-11
   comment: 40 ans et encore au top niveau, Zlatan repousse les limites de son corps car c'est un champion qui a soif de victoire. Il a gagné dans tous les clubs ou il est allée et aujourd'hui il a peur d'arrêter car toute sa vie c'est le football.
   grade: 3
 
@@ -210,7 +210,7 @@
   author: Mike Horn
   url: https://www.amazon.fr/Vouloir-toucher-etoiles-Mike-HORN/dp/2266273515
   started_at: 2022-03-16
-  finished: true
+  finished_at: 2022-03-24
   comment: Le récit des aventures de Mike Horn qui nous partage sa philosophie de vie et nous raconte son histoire passionnante. Il nous montre que si l'on croit en ses rêves l'impossible est réalisable. C'est en gardant les pieds sur terres qu'on peut toucher les étoiles.
   grade: 5
 
@@ -218,7 +218,7 @@
   author: Laurent Gounelle
   url: https://www.amazon.fr/gp/product/2266186671
   started_at: 2022-03-10
-  finished: true
+  finished_at: 2022-03-15
   comment: L'auteur part à la rencontre d'un guérisseur à Bali afin d'y voir plus clair sur sa vie. Il l'aide à changer ses croyances éxistentes et lui ouvre les yeux sur le monde. Un bon livre bien écrit et bien raconté.
   grade: 4
 
@@ -226,7 +226,7 @@
   author: Rabbin des Bois
   url: https://www.amazon.fr/Princesse-Data-Rabbin-Bois/dp/2732490024
   started_at: 2022-01-17
-  finished: true
+  finished_at: 2022-01-19
   comment: Ce livre aide à nous faire prendre conscience de toutes les traces que nous laissons sur internet et de la créativité des hackers qui trouvent toujours un moyen pour exploiter la moindre vulnérabilité.
   grade: 3
 
@@ -234,7 +234,7 @@
   author: Derek Sivers
   url: https://sive.rs/h
   started_at: 2022-01-17
-  finished: true
+  finished_at: 2022-03-09
   comment: L'auteur nous partage son récit et sa définition de comment bien vivre sa vie sur terre. Ce livre est composé de 27 chapitres qui nous explique les leçons apprises par l'auteur lors de sa vie, de très bonnes idées à en tirer.
   grade: 4
 
@@ -242,7 +242,7 @@
   author: Rabbin des Bois
   url: https://www.amazon.fr/Leve-toi-code-Confessions-dun-hacker/dp/2732486353
   started_at: 2022-01-10
-  finished: true
+  finished_at: 2022-01-10
   comment: Rabbin des bois nous raconte comment il est devenu hacker. De son recrutement dans sa cité à son plus grand hack avec Sciences Po il nous dévoile tout l'univers caché du dark web de façon humoristique.
   grade: 5
 
@@ -250,7 +250,7 @@
   author: David Talerman
   url: https://www.amazon.fr/Travailler-vivre-Suisse-residents-frontaliers/dp/2297069766
   started_at: 2021-09-05
-  finished: true
+  finished_at: 2022-03-15
   comment: Un livre qui regroupe l'essentiel des informations à connaître si l'on souhaite s'installer en Suisse. Vous apprendrez tout sur les permis de travail, l'assurance maladie, trouver un logement, les différences culturelles...
   grade: 3
 
@@ -258,7 +258,7 @@
   author: Saifedean Ammous
   url: https://www.amazon.fr/Letalon-Bitcoin-Lalternative-decentralisee-banques-centrales/dp/2856083544
   started_at: 2021-08-29
-  finished: true
+  finished_at: 2021-09-22
   comment: 10 ans après sa création, Bitcoin continue d'exister. Ce livre nous explique comment Bitcoin résoud le problème de la monnaie dans notre société actuelle. Seul le temps nous dira si ce project collaboratif à grande échelle sera un succès pour l'humanité.
   grade: 4
 
@@ -266,7 +266,7 @@
   author: Robin S. Sharma
   url: https://www.amazon.fr/gp/product/2290344915
   started_at: 2021-05-28
-  finished: true
+  finished_at: 2021-05-31
   comment: Un belle histoire bien raconté qui permet de se poser les bonnes questions sur sa vie. Un classique du développement personnel que je recommande à tous afin d'identifer les choses importantes dans sa vie.
   grade: 5
 
@@ -274,7 +274,7 @@
   author: Mark Manson
   url: https://www.amazon.fr/Lart-subtil-sen-foutre-contre-courant/dp/2212567596
   started_at: 2021-05-08
-  finished: true
+  finished_at: 2021-05-28
   comment: Comment se recentrer sur soit-même et faire abstraction du reste. Définir ses propres valeurs, être responsable de tout ce qui nous arrive et passer à l'action afin d'acquérir de l'expérience sont les principales idées de ce livre.
   grade: 5
 
@@ -282,7 +282,7 @@
   author: Mohsin Hamid
   url: https://www.amazon.fr/How-Filthy-Rich-Rising-Asia-ebook/dp/B00AEGQOV4
   started_at: 2022-01-10
-  finished: true
+  finished_at: 2022-01-17
   comment: Une belle histoire qui te plonge dans l'histoire d'une vie d'un citoyen lambda dans l'Inde actuelle, qui parti de rien atteindra le succès. L'auteur nous donne l'impression de vivre la vie de ce citoyen à grande vitesse.
   grade: 3
 
@@ -290,7 +290,7 @@
   author: Ryan Holiday
   url: https://www.amazon.fr/Lobstacle-est-chemin-transformer-victoires/dp/B075R1VTM9
   started_at: 2021-10-04
-  finished: true
+  finished_at: 2021-10-21
   comment: Imprégné par la philosophie stoïcienne, l’auteur nous montre comment la perception, l’action et la volonté peuvent nous aider à surmonter les difficultés et à faire de chaque problème une opportunité.
   grade: 4
 
@@ -298,7 +298,7 @@
   author: Dr. Robert Cialdini
   url: https://www.amazon.fr/Pre-suasion-Robert-B-CIALDINI/dp/2754083197
   started_at: 2021-05-31
-  finished: true
+  finished_at: 2021-07-30
   comment: J'ai eu beaucoup de mal à finir ce livre car de nombreuses idées se répètent avec le premier livre. Pour synthétiser, l'auteur nous explique que tout se joue avant même qu’on ouvre la bouche et qu’on commence à développer son argumentaire!
   grade: 2
 
@@ -306,7 +306,7 @@
   author: Edouard Petit
   url: https://www.amazon.fr/Creer-piloter-Portefeuille-Edouard-Petit/dp/1975769821
   started_at: 2021-03-21
-  finished: true
+  finished_at: 2021-04-11
   comment: Un livre complet qui nous apprend tout sur les ETFs. L'auteur nous décrit en détail comment se contruire un portefeuille moderne en appliquant différentes stratégies. Il ne reste plus qu'à passer à l'action avec ta stratégie!
   grade: 3
 
@@ -314,15 +314,15 @@
   author: Ashlee Vance
   url: https://www.amazon.fr/Elon-Musk-lentrepreneur-changer-enrichie/dp/2212567863
   started_at: 2021-04-23
-  finished: true
+  finished_at: 2021-05-08
   comment: L'histoire d'Elon est passionante et incroyable. Critiqué et traité de fou durant toute sa carrière, Elon a pour mission de sauver l'espèce humaine. Enfin un grand CEO ingénieur capable d'exécuter ses idées et de les réaliser!
   grade: 5
 
 - title: Meditations
   author: Marcus Aurelius
   url: https://www.amazon.fr/Meditations-New-Translation-Marcus-Aurelius/dp/0812968255
-  started_at: 2021-10-02
-  finished: true
+  started_at: 2021-02-10
+  finished_at: 2021-03-05
   comment: Une introduction au stoïcisme d'un ancien empereur romain se questionnant sur sa vie. 2000 ans après l'homme se pose toujours les mêmes questions. Une lecture philosophique difficile mais intéressante.
   grade: 3
 
@@ -330,7 +330,7 @@
   author: Christopher Wangen
   url: https://www.amazon.fr/Devenir-rentier-immobilier-partant-rien/dp/2311624482/
   started_at: 2021-04-18
-  finished: true
+  finished_at: 2021-04-19
   comment: Une histoire inspirante et movitante. Issu d'une famille d'artisant avec peu de moyen, il parvient à réaliser son rêve; vivre de l'immobilier. Il nous raconte sans tabou et en toute transparance comment il a fait.
   grade: 4
 
@@ -338,7 +338,7 @@
   author: Nassim Nicholas Taleb
   url: https://www.amazon.fr/Cygne-noir-puissance-limpr%C3%A9visible/dp/225144436X
   started_at: 2021-01-13
-  finished: true
+  finished_at: 2021-04-17
   comment: Une lecture difficile qui nous apporte plus de questions que de réponses. L'auteur nous explique que les hommes tendent à surestimer leur capacité à interpréter le réel pour anticiper le futur, ce qui est tout juste impossible.
   grade: 3
 
@@ -346,7 +346,7 @@
   author: Ryan Singer
   url: https://basecamp-goods.com/products/shapeup
   started_at: 2023-02-21
-  finished: true
+  finished_at: 2023-03-24
   comment: Explication approfondie de la méthode de travail utilisé par Basecamp pour créer des solutions logiciels. Cycle de 6 semaines de travail en autonomie effectué par 1 designer et 1 développeur.
   grade: 5
 
@@ -354,7 +354,7 @@
   author: Kristy Shen
   url: https://www.amazon.fr/Quit-Like-Millionaire-Gimmicks-Required/dp/0525538690
   started_at: 2020-11-09
-  finished: true
+  finished_at: 2020-11-27
   comment: Kristy nous raconte la construction de son portefeuille boursier qui lui permet aujourd'hui de vivre de ses investissements. Elle explique comment reproduire sa technique quel que soit notre situation.
   grade: 4
 
@@ -362,7 +362,7 @@
   author: Morgan Housel
   url: https://www.amazon.fr/Psychology-Money-Timeless-Lessons-Happiness/dp/0857197681
   started_at: 2021-01-20
-  finished: true
+  finished_at: 2021-01-22
   comment: Enfin un livre plein de bon sens dans le domaine financier. Morgan explique sa perception de l'argent dans le monde complexe d'aujourd'hui. Soit humble, épargne et investi tout au long de ta vie.
   grade: 5
 
@@ -370,7 +370,7 @@
   author: Eric Jorgenson
   url: https://www.amazon.fr/Almanack-Naval-Ravikant-Wealth-Happiness/dp/1544514212
   started_at: 2021-01-24
-  finished: true
+  finished_at: 2021-02-03
   comment: "Une collection de la pensée et des tweets de Naval. Ce livre est fait de 2 chapitres: Wealth & Happiness. Naval nous explique sa définition de ces 2 valeurs. Soit toi même, prends soin de ton corps et de ton esprit avant de prendre soin des autres."
   grade: 4
 
@@ -378,7 +378,7 @@
   author: Christopher Mcdougall
   url: https://www.amazon.fr/NES-POUR-COURIR-BORN-RUN/dp/2352210623
   started_at: 2021-01-12
-  finished: true
+  finished_at: 2021-01-13
   comment: Chritopher part à la rencontre des Tarahumaras, tribut méxicaine capable de courir plus de 80 kilomètres pieds nus! L'auteur nous raconte d'où viennent ses blessures récurrentes et remonte jusqu'à l'origine de la course à pieds. Un livre à la fois scientifique et humoristique.
   grade: 4
 
@@ -386,7 +386,7 @@
   author: Andre Agassi
   url: https://www.amazon.fr/Open-Andre-Agassi/dp/2290033243
   started_at: 2020-11-30
-  finished: true
+  finished_at: 2020-12-12
   comment: Ce qui ne tue pas Andre le rend plus fort. A 30 ans alors que tous le monde ne parle que de sa retraite il atteint le sommet de sa carrière. Une belle histoire qui nous montre qu'il ne faut jamais rien laché dans la vie et continuer à grandir en apprenant de ses erreurs.
   grade: 4
 
@@ -394,7 +394,7 @@
   author: Napoleon Hill
   url: https://www.amazon.fr/Reflechissez-devenez-riche-Napoleon-Hill/dp/2290028827
   started_at: 2020-09-22
-  finished: true
+  finished_at: 2020-11-05
   comment: Les lois du succès de Napoleon Hill nous illustrent comment accomplir de grandes choses dans ce monde. Que ce soit la réussite financière ou la prospérité, il réside dans ce livre de plus de 80 ans de nombreuses leçons de vies.
   grade: 3
 
@@ -402,7 +402,7 @@
   author: Joël Dicker
   url: https://www.amazon.fr/s?k=La+Verite+sur+l%27Affaire+Harry+Quebert+Dicker
   started_at: 2020-09-18
-  finished: true
+  finished_at: 2020-10-12
   comment: Mon premier roman policier. Excellent livre avec du suspens et de l'intrigue, on ne peut tout simplement pas s'arrêter une fois commencé. Bonne lecture de vacances sans prise de tête.
   grade: 5
 
@@ -410,7 +410,7 @@
   author: Dale Carnegie
   url: https://www.amazon.fr/Comment-Influencer-Autres-Cinqui%C3%A8me-%C3%89dition/dp/2764023065
   started_at: 2020-08-31
-  finished: true
+  finished_at: 2020-09-08
   comment: Tous les principes énoncés dans ce livre permettent de bien se faire voir auprès d'autres individus dans notre société. Un simple sourire peut faire toute la différence. Grandes vérités générales sur les interactions sociales.
   grade: 3
 
@@ -418,7 +418,7 @@
   author: Robert T. Kiyosaki
   url: https://www.amazon.fr/quadrant-cashflow-Nouvelle-%C3%A9dition/dp/2892258588
   started_at: 2020-08-10
-  finished: true
+  finished_at: 2020-08-28
   comment: Un autre classique de Robert qui nous introduit les 4 types de personnes financières de notre société. Ce livre va te permettre de comprendre dans quelle case tu évolues et comment évoluer d'une case à l'autre.
   grade: 4
 
@@ -426,7 +426,7 @@
   author: Dan Ariely
   url: https://www.amazon.fr/Cest-vraiment-moi-qui-d%C3%A9cide/dp/B07L9D5PB4
   started_at: 2020-07-09
-  finished: true
+  finished_at: 2020-07-23
   comment: Une étude sur le comportement humain démontrant à quel point l'humain est irrationel. Un complément du classique livre de Cialdini. Tout nos choix sont influencés par différents facteurs environnementaux et sociaux.
   grade: 3
 
@@ -434,7 +434,7 @@
   author: George S. Clason
   url: https://www.amazon.fr/s?k=L%27homme+le+plus+riche+de+Babylone
   started_at: 2020-06-29
-  finished: true
+  finished_at: 2020-07-06
   comment: Un récit de plus de 5000 ans qui nous enseigne la sagesse de la gestion financière. Nous pouvons encore aujourd'hui appliquer les leçons transmisent dans ce livre et partager notre expérience afin d'augmenter la richesse de tous.
   grade: 5
 
@@ -442,7 +442,7 @@
   author: Eckhart Tolle
   url: https://www.amazon.fr/s?k=Le+pouvoir+du+moment+present+Eckhart+Tolle
   started_at: 2020-05-18
-  finished: true
+  finished_at: 2020-06-29
   comment: Une étude spirituelle sur l'acceptation du moment présent et le lâcher prise. Ce livre m'a aidé à avancer dans la vie sans regretter les évènements du passé.
   grade: 4
 
@@ -450,7 +450,7 @@
   author: Saverio Tomasella
   url: https://www.amazon.fr/fleur-peau-roman-initiatique-hypersensibles-ebook/dp/B071VP49Y5
   started_at: 2020-05-11
-  finished: true
+  finished_at: 2020-05-20
   comment: An interesting novel telling the story of an hypersensitivity woman. This book helped me to build empathy with people living deeply their feeling. I feel now more aware of how they live with their emotions.
   grade: 4
 
@@ -458,7 +458,7 @@
   author: Thomas J. Stanley
   url: https://www.amazon.com/Millionaire-Next-Door-Surprising-Americas/dp/1589795474
   started_at: 2020-04-17
-  finished: true
+  finished_at: 2020-04-24
   comment: This book studies the rich with plenty of statistics about millionaires behavior.  What they think about money, what they do with their money and how they build wealth for their family.
   grade: 5
 
@@ -466,7 +466,7 @@
   author: Paulo Coelho
   url: https://www.amazon.fr/LAlchimiste-Grand-prix-Lectrices-Elle/dp/2290004448
   started_at: 2020-07-23
-  finished: true
+  finished_at: 2020-08-04
   comment: Une magnifique leçon de vie raconté dans ce livre. Paulo nous décrit combien il est important pour tout homme de vivre et de croire à sa légende personelle afin d'accomplir ses rêves.
   grade: 5
 
@@ -474,7 +474,7 @@
   author: Stan Leloup
   url: https://www.amazon.fr/Votre-Empire-Dans-Sac-Dos/dp/B0855HSC1V
   started_at: 2020-04-11
-  finished: true
+  finished_at: 2020-04-16
   comment: A beginner guide to start a business online. Stan will teach you how to sell your product/service by leveraging human psychology. Hard work and consistency are keys to grow a sustainable business in the long term.
   grade: 4
 
@@ -482,7 +482,7 @@
   author: Arnold Schwarzenegger
   url: https://www.amazon.com/Simple-Path-Wealth-financial-independence/dp/1533667926
   started_at: 2020-03-20
-  finished: true
+  finished_at: 2020-04-10
   comment: Arnold is an inspiring man that lived many lives at once. He is very passionated about what he is currently involved with and always hungry to accomplish more. He is never afraid of making mistakes and learned from them.
   grade: 5
 
@@ -490,7 +490,7 @@
   author: JL Collins
   url: https://www.amazon.com/Simple-Path-Wealth-financial-independence/dp/1533667926
   started_at: 2020-03-01
-  finished: true
+  finished_at: 2020-03-12
   comment: JL Collins illustrates by simplicity how to build wealth on leveraging the most powerful financial tool in our society; the stock market. He describes what he did and shares his experience as an investor.
   grade: 5
 
@@ -498,7 +498,7 @@
   author: Wallace D. Wattles
   url: https://www.amazon.com/Science-Getting-Rich-Wallace-Wattles/dp/1984052330
   started_at: 2020-03-16
-  finished: true
+  finished_at: 2020-03-17
   comment: A philosophical read that helps to picture what you want in life in order to make it happen. Life is full of opportunity, so make small progress everyday that will lead you to great things in your future.
   grade: 3
 
@@ -506,7 +506,7 @@
   author: Robert T. Kiyosaki
   url: https://www.amazon.com/Rich-Dad-Poor-Teach-Middle/dp/1612680178
   started_at: 2020-02-03
-  finished: true
+  finished_at: 2020-02-20
   comment: A classic book about how to build wealth for you family and the following generations. Robert explains the different mindsets between the rich and the poor. His secret sauce is to let his money working for himself.
   grade: 5
 
@@ -514,7 +514,7 @@
   author: James Clear
   url: https://www.amazon.com/Atomic-Habits-James-Clear/dp/1847941834
   started_at: 2019-12-30
-  finished: true
+  finished_at: 2020-01-27
   comment: This book demontrates how small habits can lead to great things. James teaches you how to build good habit and get rid of the bad ones. His techniques seems simple but they work !
   grade: 5
 
@@ -522,7 +522,7 @@
   author: Ramit Sethi
   url: https://www.amazon.com/Will-Teach-You-Rich-Second/dp/1523505745/
   started_at: 2019-12-01
-  finished: true
+  finished_at: 2019-12-05
   comment: This is a must read for everybody. Ramit will teach you what to do with your financial life. Setting up an automated financial system so you don't need to think about money anymore.
   grade: 5
 
@@ -530,7 +530,7 @@
   author: Adam Wathan & Steve Schoger
   url: https://refactoringui.com/book/
   started_at: 2019-11-17
-  finished: true
+  finished_at: 2019-11-22
   comment: A book that will teach you all the fundamentals of design by showing you examples and explaining how you can build great UI your users will love. It's the foundation of <a href="https://tailwindcss.com/">Tailwind CSS</a>.
   grade: 5
 
@@ -538,7 +538,7 @@
   author: Derek Sivers
   url: https://www.amazon.com/Anything-You-Want-Derek-Sivers/dp/0241209048
   started_at: 2019-03-14
-  finished: true
+  finished_at: 2020-04-28
   comment: Derek shares his entrepreneurial journey and the lessons he learned from running a business for 10 years. Being authentic and making what sounds right for his customers were what made him successful.
   grade: 5
 
@@ -546,7 +546,7 @@
   author: Daniel H. Pink
   url: https://www.amazon.com/Drive-Surprising-Truth-About-Motivates/dp/1594484805
   started_at: 2019-11-15
-  finished: true
+  finished_at: 2019-11-24
   comment: This book explains how intrinsic motivation can lead to great things. The author provides a lot of practical advices you can apply in your daily life.
   grade: 4
 
@@ -554,7 +554,7 @@
   author: Phil Knight
   url: https://www.amazon.com/Shoe-Dog-Memoir-Creator-Nike/dp/1501135929
   started_at: 2019-11-01
-  finished: true
+  finished_at: 2019-11-15
   comment: Incredible autobiography from the creator of Nike. Phil spent his life hustling to become successful. His journey is fascinating and very inspiring for entrepreneurs.
   grade: 5
 
@@ -562,7 +562,7 @@
   author: Dr. Robert Cialdini
   url: https://www.amazon.com/Influence-Psychology-Persuasion-Robert-Cialdini/dp/006124189X
   started_at: 2019-10-01
-  finished: true
+  finished_at: 2019-11-01
   comment: The key to understand human basic of psychologysh. Dr. Cialdini introduces 6 principles of psychology that explains how our behavior could be influenced by different techniques.
   grade: 5
 
@@ -570,7 +570,7 @@
   author: Paul Jarvis
   url: https://www.amazon.com/Company-One-Staying-Small-Business/dp/0358213258
   started_at: 2019-09-15
-  finished: true
+  finished_at: 2019-10-01
   comment: Great book that questions in depth companies' growth. Paul thinks we don't need to double our numbers every year in order to build a sustainable and healthy business.
   grade: 5
 
@@ -578,6 +578,6 @@
   author: Chris Voss
   url: https://www.amazon.com/Never-Split-Difference-Negotiating-Depended/dp/1847941494
   started_at: 2019-09-01
-  finished: true
+  finished_at: 2019-09-15
   comment: Amazing book that will teach you everything you need to know in order to negociate like a boss. Chris shares is 30 years of experience as and old FBI agent.
   grade: 5

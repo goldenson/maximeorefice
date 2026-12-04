@@ -1,0 +1,78 @@
+/* Résumé chiffré en tête de section (CrossFit, livres) */
+.stat-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin: 0 0 1.5rem;
+}
+
+.stat-total {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-total-number {
+  font-size: 3rem;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--clr-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-total-label {
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.stat-years {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: 2.4rem;
+    margin: 0;
+  }
+}
+
+.stat-years-bar {
+  width: 100%;
+  flex-shrink: 0;
+  min-height: 2px;
+  border-radius: 3px 3px 0 0;
+  background: color-mix(in srgb, var(--clr-accent) 55%, var(--background));
+
+  li:last-child & { background: var(--clr-accent); }
+}
+
+.stat-years-count {
+  margin-bottom: 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-years-name {
+  margin-top: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.stat-total-extra {
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}

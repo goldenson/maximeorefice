@@ -9,19 +9,19 @@
 {% assign max_year = 0 %}
 {% for year in training_by_years %}{% assign n = year.items | where: "showup", 1 | size %}{% if n > max_year %}{% assign max_year = n %}{% endif %}{% endfor %}
 {% assign years_oldest_first = training_by_years | reverse %}
-<div class="training-summary">
-  <div class="training-total">
-    <span class="training-total-number">{{ total }}</span>
-    <span class="training-total-label">entraînements depuis {{ first_year.name }}</span>
+<div class="stat-summary">
+  <div class="stat-total">
+    <span class="stat-total-number">{{ total }}</span>
+    <span class="stat-total-label">entraînements depuis {{ first_year.name }}</span>
   </div>
-  <ol class="training-years" aria-label="Entraînements par année">
+  <ol class="stat-years" aria-label="Entraînements par année">
     {% for year in years_oldest_first %}
     {% assign n = year.items | where: "showup", 1 | size %}
     {% assign pct = n | times: 100 | divided_by: max_year %}
     <li>
-      <span class="training-years-count">{{ n }}</span>
-      <span class="training-years-bar" style="height: calc({{ pct }} * 0.035rem);"></span>
-      <span class="training-years-name">{{ year.name }}</span>
+      <span class="stat-years-count">{{ n }}</span>
+      <span class="stat-years-bar" style="height: calc({{ pct }} * 0.035rem);"></span>
+      <span class="stat-years-name">{{ year.name }}</span>
     </li>
     {% endfor %}
   </ol>

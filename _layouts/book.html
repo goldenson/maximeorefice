@@ -7,19 +7,51 @@ layout: default
     <h1 class="post-title">{{ page.title | escape }}</h1>
   </header>
 
-  <p>
-    Depuis le <b>1er Septembre 2019</b>, j'ai commencé à lire 1 livre par
-    mois.
-  </p>
+  {%- assign month_names = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," -%}
+  {%- comment -%} Un livre est fini quand il a une date finished_at ; sinon il est en cours. {%- endcomment -%}
+  {%- assign finished_books = site.data.books | where_exp: "b", "b.finished_at" | sort: "finished_at" | reverse -%}
+  {%- assign first_book = finished_books | last -%}
+  {%- assign first_year = first_book.finished_at | date: "%Y" | plus: 0 -%}
+  {%- assign this_year = site.time | date: "%Y" | plus: 0 -%}
+  {%- assign grade_sum = 0 -%}
+  {%- for book in finished_books -%}{%- assign grade_sum = grade_sum | plus: book.grade -%}{%- endfor -%}
+  {%- assign grade_avg = grade_sum | times: 1.0 | divided_by: finished_books.size | round: 1 | replace: ".", "," -%}
+  {%- comment -%} "2026,2025,…" : année de fin de chaque livre lu {%- endcomment -%}
+  {%- capture book_years -%}{%- for book in finished_books -%}{{ book.finished_at | date: "%Y" }},{%- endfor -%}{%- endcapture -%}
+  {%- assign book_years = book_years | split: "," -%}
+  {%- assign max_year = 1 -%}
+  {%- for y in (first_year..this_year) -%}
+    {%- assign y_str = y | append: "" -%}
+    {%- assign n = book_years | where_exp: "v", "v == y_str" | size -%}
+    {%- if n > max_year -%}{%- assign max_year = n -%}{%- endif -%}
+  {%- endfor -%}
+  <div class="stat-summary">
+    <div class="stat-total">
+      <span class="stat-total-number">{{ finished_books.size }}</span>
+      <span class="stat-total-label">livres lus depuis {{ first_year }}</span>
+      <span class="stat-total-extra">note moyenne {{ grade_avg }}&nbsp;★</span>
+    </div>
+    <ol class="stat-years" aria-label="Livres lus par année">
+      {% for y in (first_year..this_year) %}
+      {%- assign y_str = y | append: "" -%}
+      {%- assign n = book_years | where_exp: "v", "v == y_str" | size -%}
+      {%- assign pct = n | times: 100 | divided_by: max_year -%}
+      <li>
+        <span class="stat-years-count">{{ n }}</span>
+        <span class="stat-years-bar" style="height: calc({{ pct }} * 0.035rem);"></span>
+        <span class="stat-years-name">{{ y }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
 
   <h2>En cours 📖</h2>
-  {% for book in site.data.books %} {% if book.finished == false %}
+  {% for book in site.data.books %} {% if book.finished_at == nil %}
   <div class="book-container">
     <div class="book-item">
       <span class="fs-20">→ </span><a href="{{ book.url }}">{{ book.title }}</a>
       <span class="book-by-author">
-        de {{ book.author }} {% if book.started_at != nil %} ({{ book.started_at
-        | date: "%Y-%m-%d"}}) {% endif %}</span>
+        de {{ book.author }}{% if book.started_at != nil %}{% assign m = book.started_at | date: "%m" | plus: -1 %} · commencé en {{ month_names[m] }} {{ book.started_at | date: "%Y" }}{% endif %}</span>
       <p class="book-comment">{{ book.comment }}</p>
     </div>
     <div class="book-item-cover">
@@ -33,14 +65,14 @@ layout: default
 
   <h2>Finis 📚</h2>
   <div id="finished-books" class="paginated-list">
-  {% for book in site.data.books %} {% if book.finished == true %}
+  {% for book in finished_books %}
   <div class="book-container">
     <div class="book-item">
       <span>
         {% for grade in (1..5) %} {% if grade <= book.grade %} ★ {% else %} ☆ {% endif %} {% endfor %} </span>
           <span class="fs-20">→ </span><a href="{{ book.url }}">{{ book.title }}</a>
           <span class="book-by-author">
-            de {{ book.author }} ({{ book.started_at | date: "%Y-%m-%d" }})</span>
+            de {{ book.author }}{% assign m = book.finished_at | date: "%m" | plus: -1 %} · lu en {{ month_names[m] }} {{ book.finished_at | date: "%Y" }}</span>
           <p class="book-comment">{{ book.comment }}</p>
     </div>
     <a class="book-cover-link" href="{{ book.url }}">
@@ -48,7 +80,7 @@ layout: default
         data-srcset="/assets/images/covers/{{ book.title | slugify }}.jpg" alt="Cover {{ book.title }}" />
     </a>
   </div>
-  {% endif %} {% endfor %}
+  {% endfor %}
   </div>
   <nav id="finished-books-pagination" class="pagination" aria-label="Pagination des livres finis"></nav>
 </article>
