@@ -61,3 +61,93 @@
     opacity: 0.9;
   }
 }
+
+/* ---------- En ce moment (_includes/now.html) ---------- */
+.now {
+  margin-top: calc(var(--padding) * 4);
+}
+
+.now-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+.now-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.now-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--foreground);
+  text-decoration: none;
+  transition: border-color var(--transition);
+
+  &:visited { color: var(--foreground); }
+
+  &:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+}
+
+.now-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.now-main {
+  display: block;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.now-sub {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.now-book {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.now-cover {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.now-week {
+  display: flex;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+.now-day {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background-color: color-mix(in srgb, var(--foreground) 10%, var(--background));
+
+  &.on { background-color: var(--clr-accent); }
+}
+
+@media (max-width: 600px) {
+  .now-grid { grid-template-columns: 1fr; }
+}

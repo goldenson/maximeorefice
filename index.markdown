@@ -15,3 +15,5 @@ En dehors du code : [crossfit](/2023/02/24/crossfit/), plongée et cuisine.
   <a class="btn" href="/assets/maxime-orefice.pdf">CV</a>
   <a class="btn" href="mailto:contact@maximeorefice.com">Contact</a>
 </div>
+
+{% include now.html %}

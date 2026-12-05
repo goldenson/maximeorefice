@@ -1,0 +1,67 @@
+{%- comment -%}
+  "En ce moment" on the home page: current book(s), this year's CrossFit, latest note.
+  Everything comes from site data, so it stays current without edits.
+{%- endcomment -%}
+{%- assign month_names = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," -%}
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- assign this_year = site.time | date: "%Y" -%}
+
+{%- assign reading = site.data.books | where_exp: "b", "b.finished_at == nil" -%}
+{%- assign last_read = site.data.books | where_exp: "b", "b.finished_at" | sort: "finished_at" | last -%}
+
+{%- assign past_trainings = site.data.trainings | where_exp: "t", "t.date <= today" -%}
+{%- assign year_count = past_trainings | where: "showup", 1 | where_exp: "t", "t.date contains this_year" | size -%}
+{%- assign streak = site.data.training_stats.current_streak -%}
+
+{%- assign latest = site.posts | first -%}
+
+<section class="now" aria-labelledby="now-title">
+  <h2 id="now-title" class="now-title">En ce moment</h2>
+  <div class="now-grid">
+
+    <a class="now-card" href="/livres/">
+      {%- if reading.size > 0 %}
+      <span class="now-label">📖 Je lis</span>
+      {%- for book in reading %}
+      <span class="now-book">
+        <img class="now-cover" src="/assets/images/covers/{{ book.title | slugify }}.jpg" alt="" loading="lazy" decoding="async">
+        <span>
+          <span class="now-main">{{ book.title }}</span>
+          <span class="now-sub">{{ book.author }}{% if book.started_at %}{% assign m = book.started_at | date: "%m" | plus: -1 %} · depuis {{ month_names[m] }} {{ book.started_at | date: "%Y" }}{% endif %}</span>
+        </span>
+      </span>
+      {%- endfor %}
+      {%- else %}
+      <span class="now-label">📚 Dernier livre lu</span>
+      <span class="now-book">
+        <img class="now-cover" src="/assets/images/covers/{{ last_read.title | slugify }}.jpg" alt="" loading="lazy" decoding="async">
+        <span>
+          <span class="now-main">{{ last_read.title }}</span>
+          <span class="now-sub">{% for g in (1..5) %}{% if g <= last_read.grade %}★{% else %}☆{% endif %}{% endfor %}</span>
+        </span>
+      </span>
+      {%- endif %}
+    </a>
+
+    <a class="now-card" href="/2023/02/24/crossfit/">
+      <span class="now-label">🏋️ CrossFit {{ this_year }}</span>
+      <span class="now-main">{{ year_count }} entraînements</span>
+      {%- if streak > 0 %}
+      <span class="now-sub" title="Semaines d’affilée avec au moins {{ site.data.training_stats.goal }} séances">série : {{ streak }} semaine{% if streak > 1 %}s{% endif %}</span>
+      {%- endif %}
+      <span class="now-week" aria-label="7 derniers jours">
+        {%- for t in past_trainings reversed limit: 7 %}
+        <span class="now-day{% if t.showup == 1 %} on{% endif %}" title="{{ t.date }}"></span>
+        {%- endfor %}
+      </span>
+    </a>
+
+    <a class="now-card" href="{{ latest.url }}">
+      <span class="now-label">✍️ Dernière note</span>
+      <span class="now-main">{{ latest.title }}</span>
+      {%- assign m = latest.date | date: "%m" | plus: -1 %}
+      <span class="now-sub">{{ month_names[m] }} {{ latest.date | date: "%Y" }}</span>
+    </a>
+
+  </div>
+</section>
