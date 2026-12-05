@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+<html lang="{{ page.language | default: site.lang | default: "fr" }}">
 
 <head>
-  <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:type" content="{% if page.type != null %}{{ page.type }}{% elsif page.layout == "post" %}article{% else %}website{% endif %}">
-  <meta property="og:title" content="{{ page.title }}">
-  <meta property="og:description" content="{{ site.description }}">
-  <meta property="og:image" content="{% if page.image != null %}{{ page.image }}{% else %}/assets/images/posts/me.jpg{% endif %}">
+  {%- comment -%} jekyll-seo-tag (head.html) writes the og:/twitter: tags; it only adds og:image
+  when the page sets `image`, so fall back to the portrait here. {%- endcomment -%}
+  {%- unless page.image %}
+  <meta property="og:image" content="{{ "/assets/images/posts/me.jpg" | absolute_url }}">
+  {%- endunless %}
 
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -18,7 +18,6 @@
   <meta name="theme-color" content="#1b1b1d" media="(prefers-color-scheme: dark)">
 
   {% include head.html %}
-  {% seo %}
 </head>
 
 <body>
