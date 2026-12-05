@@ -13,7 +13,6 @@ const PRECACHE_URLS = [
   '/assets/main.css?v=' + VERSION,
   '/assets/darkmode.js?v=' + VERSION,
   '/assets/header.js?v=' + VERSION,
-  '/assets/lazyload.js?v=' + VERSION,
   '/assets/tables.js?v=' + VERSION,
   '/assets/reading-progress.js?v=' + VERSION,
   '/assets/books-pagination.js?v=' + VERSION,
