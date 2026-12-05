@@ -1,0 +1,189 @@
+/* ---------- 🌍 Voyages: map + lists (_includes/travel-map.html, travel-list.html) ---------- */
+.stat-years-compact {
+  gap: 0.35rem;
+
+  li { width: 1.7rem; }
+}
+
+.travel-map {
+  position: relative;
+  margin: 0 0 2rem;
+
+  > input { position: absolute; opacity: 0; pointer-events: none; }
+}
+
+.travel-map-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.travel-map-switch {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-bottom: 0.6rem;
+  padding: 0.2rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+
+  label {
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+  }
+}
+
+#travel-map-world:checked ~ .travel-map-switch label[for="travel-map-world"],
+#travel-map-europe:checked ~ .travel-map-switch label[for="travel-map-europe"] {
+  background: var(--clr-accent);
+  color: #fff;
+}
+
+#travel-map-world:focus-visible ~ .travel-map-switch label[for="travel-map-world"],
+#travel-map-europe:focus-visible ~ .travel-map-switch label[for="travel-map-europe"] {
+  outline: 2px solid var(--clr-accent);
+  outline-offset: 2px;
+}
+
+.travel-map-view {
+  display: none;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--foreground) 4%, var(--background));
+}
+
+#travel-map-world:checked ~ .travel-map-view-world,
+#travel-map-europe:checked ~ .travel-map-view-europe {
+  display: block;
+}
+
+.travel-map .land {
+  fill: color-mix(in srgb, var(--foreground) 24%, var(--background));
+  stroke: var(--background);
+  stroke-width: 0.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.pin {
+  vector-effect: non-scaling-stroke;
+  transition: opacity var(--transition);
+}
+
+.pin-done {
+  fill: var(--clr-accent);
+  stroke: var(--background);
+  stroke-width: 1.5px;
+}
+
+a:hover .pin-done,
+a:focus-visible .pin-done {
+  fill: var(--foreground);
+}
+
+.pin-todo {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5px;
+}
+
+.travel-map-legend {
+  display: flex;
+  gap: 1rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+
+  .dot {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-right: 0.2rem;
+    border-radius: 50%;
+    vertical-align: -0.05rem;
+  }
+
+  .dot-done { background: var(--clr-accent); }
+  .dot-todo { border: 1.5px solid var(--muted); }
+}
+
+/* Lists */
+.travel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li { margin: 0; }
+}
+
+/* the wishlist sits directly under a heading */
+.post-content > .travel-chips { margin-bottom: 2rem; }
+
+.travel-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: var(--foreground);
+  text-decoration: none;
+  transition: border-color var(--transition);
+
+  &:visited { color: var(--foreground); }
+
+  @at-root a#{&}:hover {
+    border-color: var(--clr-accent);
+    text-decoration: none;
+  }
+}
+
+.travel-chip-todo {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.travel-chip-month {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.travel-years {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--border);
+  }
+}
+
+.travel-year {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--clr-accent);
+}
+
+@media (max-width: 600px) {
+  .travel-years > li { grid-template-columns: 1fr; gap: 0.4rem; }
+}
+
+/* /notes: link to the map above the travel grid */
+.notes-map-link {
+  margin: -0.5rem 0 1rem;
+  font-size: 0.9rem;
+}

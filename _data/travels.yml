@@ -1,0 +1,46 @@
+# Trips shown on the 🌍 Voyages note (_includes/travel-map.html): map, per-year bars and lists.
+# done:     date = month of the trip ("YYYY-MM"), country = ISO code (counts the countries),
+#           coords = [lat, lon], note = the travel note's URL, or url = any other link.
+# wishlist: places still to visit (hollow dots on the map).
+
+done:
+  - { name: Ibiza, flag: 🇪🇸, country: ES, date: "2026-05", coords: [38.91, 1.22], note: /2026/05/15/ibiza/ }
+  - { name: Hurghada, flag: 🇪🇬, country: EG, date: "2026-03", coords: [27.26, 33.81], note: /2026/03/14/hurghada/ }
+  - { name: Bali, flag: 🇮🇩, country: ID, date: "2025-09", coords: [-8.40, 115.19], note: /2025/08/28/bali/ }
+  - { name: Madère, flag: 🇵🇹, country: PT, date: "2024-06", coords: [32.75, -16.95], note: /2024/06/26/madere/ }
+  - { name: USA West Coast, flag: 🇺🇸, country: US, date: "2024-03", coords: [36.6, -116.5], note: /2023/10/03/usa-west-coast/ }
+  - { name: Lausanne, flag: 🇨🇭, country: CH, date: "2024-02", coords: [46.52, 6.63], note: /2024/02/16/suisse/ }
+  - { name: Corse, flag: 🇫🇷, country: FR, date: "2023-05", coords: [42.04, 9.01], note: /2023/05/23/corsica/ }
+  - { name: Milan, flag: 🇮🇹, country: IT, date: "2023-04", coords: [45.46, 9.19], note: /2023/03/22/milano/ }
+  - { name: Porto, flag: 🇵🇹, country: PT, date: "2023-04", coords: [41.15, -8.61], note: /2023/01/31/porto/ }
+  - { name: Taghazout, flag: 🇲🇦, country: MA, date: "2023-02", coords: [30.54, -9.71], note: /2023/02/22/taghazout/ }
+  - { name: Zurich, flag: 🇨🇭, country: CH, date: "2022-10", coords: [47.37, 8.54], note: /2022/10/16/zurich/ }
+  - { name: Tessin, flag: 🇨🇭, country: CH, date: "2022-10", coords: [46.17, 8.80], note: /2022/04/19/ticino/ }
+  - { name: Naples, flag: 🇮🇹, country: IT, date: "2022-06", coords: [40.85, 14.27], note: /2022/02/24/napoli/ }
+  - { name: Lisbonne, flag: 🇵🇹, country: PT, date: "2022-04", coords: [38.72, -9.14], note: /2022/02/26/lisboa/ }
+  - { name: Montréal, flag: 🇨🇦, country: CA, date: "2021-10", coords: [45.50, -73.57], note: /2021/10/29/montreal/ }
+  - { name: Gaspésie, flag: 🇨🇦, country: CA, date: "2021-07", coords: [48.83, -64.48], url: "https://goo.gl/maps/xVQcKw3sRQrQSFp9A" }
+  - { name: Rocheuses canadiennes, flag: 🇨🇦, country: CA, date: "2021-05", coords: [51.18, -115.57], url: "https://goo.gl/maps/RUV2TAuCHXjESshPA" }
+  - { name: Mexique, flag: 🇲🇽, country: MX, date: "2019-10", coords: [20.63, -87.08], url: "https://goo.gl/maps/i4sZGGUXsc7tLtdHA" }
+  - { name: New York, flag: 🇺🇸, country: US, date: "2019-09", coords: [40.71, -74.01], url: "https://goo.gl/maps/qPLThHHFK9GEmm2dA" }
+  - { name: Venise, flag: 🇮🇹, country: IT, date: "2018-04", coords: [45.44, 12.33] }
+  - { name: Rome, flag: 🇮🇹, country: IT, date: "2015-12", coords: [41.90, 12.50], note: /2015/12/12/roma/ }
+  - { name: Thaïlande, flag: 🇹🇭, country: TH, date: "2013-09", coords: [13.75, 100.50] }
+
+wishlist:
+  - { name: Turquie, coords: [41.01, 28.98] }
+  - { name: Collioure, coords: [42.53, 3.08] }
+  - { name: Salvador, coords: [13.69, -89.22] }
+  - { name: Costa Rica, coords: [9.93, -84.09] }
+  - { name: Japon, coords: [35.68, 139.69] }
+  - { name: Grèce, coords: [37.98, 23.73] }
+  - { name: Cuba, coords: [23.11, -82.37] }
+  - { name: Martinique, coords: [14.64, -61.02] }
+  - { name: Colombie, coords: [4.71, -74.07] }
+  - { name: Philippines, coords: [10.32, 123.89] }
+  - { name: Hawaï, coords: [20.80, -156.33] }
+  - { name: Myanmar, coords: [21.97, 96.08] }
+  - { name: Chili, coords: [-33.45, -70.67] }
+  - { name: Arménie, coords: [40.18, 44.51] }
+  - { name: Cap Vert, coords: [16.0, -24.0] }
+  - { name: Argentine, coords: [-34.60, -58.38] }

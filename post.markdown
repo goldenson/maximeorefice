@@ -27,6 +27,7 @@ title: Notes de Max
 <section class="notes-group">
   <h2 id="{{ label | slugify }}">{{ label }}</h2>
   {%- if topic == "Travel" -%}
+  <p class="notes-map-link"><a href="/2020/03/07/voyages/">🌍 Voir la carte de mes voyages →</a></p>
     {%- assign travel_cards = topic_posts | where_exp: "post", "post.image" -%}
     {%- assign topic_posts = topic_posts | where_exp: "post", "post.image == nil" -%}
   <ul class="travel-grid">

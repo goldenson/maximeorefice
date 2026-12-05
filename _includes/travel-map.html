@@ -1,0 +1,79 @@
+{%- comment -%}
+  Travel summary + map, from _data/travels.yml.
+  Map: equirectangular, 1000 units wide, lat 75 to -58 (same projection as _includes/world-land.svg):
+    x = (lon + 180) * 1000/360,  y = (75 - lat) * 1000/360
+  Two views of the same drawing (world, Europe & Méditerranée), switched with radio buttons, no JS.
+{%- endcomment -%}
+{%- assign trips = site.data.travels.done -%}
+{%- assign wishlist = site.data.travels.wishlist -%}
+{%- assign k = 2.77778 -%}
+{%- assign this_year = site.time | date: "%Y" | plus: 0 -%}
+{%- assign first_trip = trips | sort: "date" | first -%}
+{%- assign first_year = first_trip.date | slice: 0, 4 | plus: 0 -%}
+{%- assign countries = trips | map: "country" | uniq | size -%}
+{%- capture trip_years -%}{%- for t in trips -%}{{ t.date | slice: 0, 4 }},{%- endfor -%}{%- endcapture -%}
+{%- assign trip_years = trip_years | split: "," -%}
+{%- assign max_year = 1 -%}
+{%- for y in (first_year..this_year) -%}
+  {%- assign y_str = y | append: "" -%}
+  {%- assign n = trip_years | where_exp: "v", "v == y_str" | size -%}
+  {%- if n > max_year -%}{%- assign max_year = n -%}{%- endif -%}
+{%- endfor -%}
+
+<div class="stat-summary">
+  <div class="stat-total">
+    <span class="stat-total-number">{{ trips.size }}</span>
+    <span class="stat-total-label">voyages depuis {{ first_year }}</span>
+    <span class="stat-total-extra">{{ countries }} pays</span>
+  </div>
+  <ol class="stat-years stat-years-compact" aria-label="Voyages par année">
+    {% for y in (first_year..this_year) %}
+    {%- assign y_str = y | append: "" -%}
+    {%- assign n = trip_years | where_exp: "v", "v == y_str" | size -%}
+    {%- assign pct = n | times: 100 | divided_by: max_year -%}
+    <li>
+      <span class="stat-years-count">{% if n > 0 %}{{ n }}{% endif %}</span>
+      <span class="stat-years-bar" style="height: calc({{ pct }} * 0.035rem);"></span>
+      <span class="stat-years-name">{{ y_str | slice: 2, 2 }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+</div>
+
+{%- capture pins -%}
+  {%- for p in wishlist -%}
+    {%- assign x = p.coords[1] | plus: 180 | times: k | round: 1 -%}
+    {%- assign y = 75 | minus: p.coords[0] | times: k | round: 1 -%}
+    <circle class="pin pin-todo" cx="{{ x }}" cy="{{ y }}" r="PIN_R"><title>{{ p.name }} (à faire)</title></circle>
+  {%- endfor -%}
+  {%- for p in trips -%}
+    {%- assign x = p.coords[1] | plus: 180 | times: k | round: 1 -%}
+    {%- assign y = 75 | minus: p.coords[0] | times: k | round: 1 -%}
+    {%- assign href = p.note | default: p.url -%}
+    {%- if href %}<a href="{{ href }}">{% endif -%}
+    <circle class="pin pin-done" cx="{{ x }}" cy="{{ y }}" r="PIN_R"><title>{{ p.name }}, {{ p.date | slice: 0, 4 }}</title></circle>
+    {%- if href %}</a>{% endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div class="travel-map">
+  <svg class="travel-map-defs" aria-hidden="true" focusable="false"><defs>{% include world-land.svg %}</defs></svg>
+  <input type="radio" name="travel-map-view" id="travel-map-world" checked>
+  <input type="radio" name="travel-map-view" id="travel-map-europe">
+  <div class="travel-map-switch" role="group" aria-label="Zone de la carte">
+    <label for="travel-map-world">Monde</label>
+    <label for="travel-map-europe">Europe &amp; Méditerranée</label>
+  </div>
+  <svg class="travel-map-view travel-map-view-world" viewBox="0 0 1000 369.4" role="img" aria-label="Carte du monde des voyages">
+    <use href="#world-land" class="land" />
+    {{ pins | replace: "PIN_R", "7" }}
+  </svg>
+  <svg class="travel-map-view travel-map-view-europe" viewBox="427.8 47.2 247.2 91.7" role="img" aria-label="Carte Europe et Méditerranée des voyages">
+    <use href="#world-land" class="land" />
+    {{ pins | replace: "PIN_R", "1.8" }}
+  </svg>
+  <p class="travel-map-legend">
+    <span><i class="dot dot-done"></i> visité</span>
+    <span><i class="dot dot-todo"></i> à faire</span>
+  </p>
+</div>
