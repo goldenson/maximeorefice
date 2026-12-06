@@ -35,13 +35,12 @@ wishlist:
   - { name: Costa Rica, coords: [9.93, -84.09] }
   - { name: Japon, coords: [35.68, 139.69] }
   - { name: Grèce, coords: [37.98, 23.73] }
-  - { name: Cuba, coords: [23.11, -82.37] }
   - { name: Martinique, coords: [14.64, -61.02] }
   - { name: Colombie, coords: [4.71, -74.07] }
-  - { name: Philippines, coords: [10.32, 123.89] }
   - { name: Hawaï, coords: [20.80, -156.33] }
   - { name: Myanmar, coords: [21.97, 96.08] }
   - { name: Chili, coords: [-33.45, -70.67] }
   - { name: Arménie, coords: [40.18, 44.51] }
-  - { name: Cap Vert, coords: [16.0, -24.0] }
   - { name: Argentine, coords: [-34.60, -58.38] }
+  - { name: Brésil, coords: [-22.91, -43.17] }
+  - { name: Géorgie, coords: [41.72, 44.79] }
