@@ -4,6 +4,8 @@
 # wishlist: places still to visit (hollow dots on the map).
 
 done:
+  - { name: Valencia, flag: 🇪🇸, country: ES, date: "2026-10", coords: [39.47, -0.38], note: /2026/10/20/valencia/ }
+  - { name: Casablanca, flag: 🇲🇦, country: MA, date: "2026-09", coords: [33.57, -7.59], note: /2026/09/16/casablanca/ }
   - { name: Ibiza, flag: 🇪🇸, country: ES, date: "2026-05", coords: [38.91, 1.22], note: /2026/05/15/ibiza/ }
   - { name: Hurghada, flag: 🇪🇬, country: EG, date: "2026-03", coords: [27.26, 33.81], note: /2026/03/14/hurghada/ }
   - { name: Bali, flag: 🇮🇩, country: ID, date: "2025-09", coords: [-8.40, 115.19], note: /2025/08/28/bali/ }
