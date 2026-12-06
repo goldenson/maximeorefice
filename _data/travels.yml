@@ -7,6 +7,7 @@ done:
   - { name: Ibiza, flag: 🇪🇸, country: ES, date: "2026-05", coords: [38.91, 1.22], note: /2026/05/15/ibiza/ }
   - { name: Hurghada, flag: 🇪🇬, country: EG, date: "2026-03", coords: [27.26, 33.81], note: /2026/03/14/hurghada/ }
   - { name: Bali, flag: 🇮🇩, country: ID, date: "2025-09", coords: [-8.40, 115.19], note: /2025/08/28/bali/ }
+  - { name: Lanzarote, flag: 🇪🇸, country: ES, date: "2025-03", coords: [28.86, -13.83], note: /2025/03/15/lanzarote/ }
   - { name: Madère, flag: 🇵🇹, country: PT, date: "2024-06", coords: [32.75, -16.95], note: /2024/06/26/madere/ }
   - { name: USA West Coast, flag: 🇺🇸, country: US, date: "2024-03", coords: [36.6, -116.5], note: /2023/10/03/usa-west-coast/ }
   - { name: Lausanne, flag: 🇨🇭, country: CH, date: "2024-02", coords: [46.52, 6.63], note: /2024/02/16/suisse/ }
