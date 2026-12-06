@@ -1,0 +1,20 @@
+{%- comment -%}
+  Photo cards for the travel notes (posts with topic "Travel"), on /voyages/.
+  The year is the trip's (from _data/travels.yml, matched on the note URL), else the note's date.
+{%- endcomment -%}
+{%- assign travel_posts = site.posts | where: "topic", "Travel" | where_exp: "post", "post.image" -%}
+<ul class="travel-grid">
+  {%- for post in travel_posts %}
+  {%- assign trip = site.data.travels.done | where: "note", post.url | first -%}
+  {%- if trip %}{% assign year = trip.date | slice: 0, 4 %}{% else %}{% assign year = post.date | date: "%Y" %}{% endif %}
+  <li>
+    <a class="travel-card" href="{{ post.url }}">
+      <img src="{{ post.image | relative_url }}" alt="" loading="lazy" decoding="async">
+      <span class="travel-card-text">
+        <span class="travel-card-title">{{ post.title }}</span>
+        <span class="travel-card-year">{{ year }}</span>
+      </span>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>

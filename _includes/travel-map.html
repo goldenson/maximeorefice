@@ -49,7 +49,7 @@
   {%- for p in trips -%}
     {%- assign x = p.coords[1] | plus: 180 | times: k | round: 1 -%}
     {%- assign y = 75 | minus: p.coords[0] | times: k | round: 1 -%}
-    {%- assign href = p.note | default: p.url -%}
+    {%- assign href = p.note -%}
     {%- if href %}<a href="{{ href }}">{% endif -%}
     <circle class="pin pin-done" cx="{{ x }}" cy="{{ y }}" r="PIN_R"><title>{{ p.name }}, {{ p.date | slice: 0, 4 }}</title></circle>
     {%- if href %}</a>{% endif -%}

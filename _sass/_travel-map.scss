@@ -1,4 +1,4 @@
-/* ---------- 🌍 Voyages: map + lists (_includes/travel-map.html, travel-list.html) ---------- */
+/* ---------- /voyages/: map + lists (_includes/travel-map.html, travel-list.html) ---------- */
 .stat-years-compact {
   gap: 0.35rem;
 
@@ -149,41 +149,4 @@ a:focus-visible .pin-done {
 .travel-chip-todo {
   border-style: dashed;
   color: var(--muted);
-}
-
-.travel-chip-month {
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-
-.travel-years {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  > li {
-    display: grid;
-    grid-template-columns: 3.5rem minmax(0, 1fr);
-    align-items: baseline;
-    gap: 0.75rem;
-    margin: 0;
-    padding: 0.6rem 0;
-    border-top: 1px solid var(--border);
-  }
-}
-
-.travel-year {
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  color: var(--clr-accent);
-}
-
-@media (max-width: 600px) {
-  .travel-years > li { grid-template-columns: 1fr; gap: 0.4rem; }
-}
-
-/* /notes: link to the map above the travel grid */
-.notes-map-link {
-  margin: -0.5rem 0 1rem;
-  font-size: 0.9rem;
 }

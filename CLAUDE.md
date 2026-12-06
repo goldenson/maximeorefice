@@ -23,7 +23,7 @@ There is no test suite.
 ## Architecture
 
 ### Jekyll site
-- **Content** lives in `_posts/` (blog posts, `YYYY-MM-DD-slug.md` with `layout: post` front matter), and top-level `*.markdown` pages (`index`, `present`, `books`, `post`). Permalinks use the `pretty` style.
+- **Content** lives in `_posts/` (blog posts, `YYYY-MM-DD-slug.md` with `layout: post` front matter), and top-level `*.markdown` pages (`index`, `present`, `books`, `post`, `voyages`). Permalinks use the `pretty` style.
 - **Layouts** in `_layouts/` (`default`, `home`, `page`, `post`, `book`), partials in `_includes/`, styles in `_sass/`. The `book` layout renders `_data/books.yml`: newest first, each with `started_at`, `finished_at` (empty = still reading; set it to the finish date when a book is done — there is no `finished` flag), `grade` (1–5) and `comment`. The /livres/ stats count books by `finished_at` year.
 - **Plugins** (see `_config.yml`): sitemap, seo-tag, relative-links, target-blank, last-modified-at, and **`jekyll_sqlite`**.
 

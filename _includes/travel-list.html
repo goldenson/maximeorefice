@@ -1,33 +1,6 @@
-{%- comment -%}
-  Lists from _data/travels.yml for the 🌍 Voyages note.
-  include.list = "done"     → trips grouped by year, newest first
-  include.list = "wishlist" → places still to visit
-{%- endcomment -%}
-{%- assign month_names = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," -%}
-{%- if include.list == "wishlist" -%}
+{%- comment -%} Places still to visit, from _data/travels.yml (wishlist), on /voyages/. {%- endcomment -%}
 <ul class="travel-chips">
   {%- for p in site.data.travels.wishlist %}
   <li class="travel-chip travel-chip-todo">{{ p.name }}</li>
   {%- endfor %}
 </ul>
-{%- else -%}
-{%- assign by_year = site.data.travels.done | sort: "date" | reverse | group_by_exp: "t", "t.date | slice: 0, 4" -%}
-<ol class="travel-years">
-  {%- for year in by_year %}
-  <li>
-    <span class="travel-year">{{ year.name }}</span>
-    <ul class="travel-chips">
-      {%- for t in year.items %}
-      {%- assign m = t.date | slice: 5, 2 | plus: -1 -%}
-      {%- assign href = t.note | default: t.url %}
-      <li>
-        {%- if href %}<a class="travel-chip" href="{{ href }}">{% else %}<span class="travel-chip">{% endif -%}
-        <span aria-hidden="true">{{ t.flag }}</span> {{ t.name }} <span class="travel-chip-month">{{ month_names[m] }}</span>
-        {%- if href %}</a>{% else %}</span>{% endif -%}
-      </li>
-      {%- endfor %}
-    </ul>
-  </li>
-  {%- endfor %}
-</ol>
-{%- endif -%}
