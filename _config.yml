@@ -28,7 +28,7 @@ relative_links:
   enabled: true
   collections: true
 
-exclude: ["Rakefile"]
+exclude: ["Rakefile", "tmp"]
 
 sqlite:
   - data: trainings

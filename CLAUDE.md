@@ -37,8 +37,8 @@ The CrossFit training heatmap is driven by a SQLite database, not a YAML file:
 ### Telegram bots (`telegram/`, `scripts/`)
 Standalone Ruby scripts, each a class configured entirely via `ENV` (loaded with `dotenv` locally, GitLab CI variables in CI):
 - `birthday_bot.rb` — reads `_data/_birthdays.yml`, posts daily/monthly birthday messages (`TELEGRAM_TOKEN`, `GROUP_ID`).
-- `crossfit_bot.rb` — interactive bot writing to `database.sqlite`.
-- `scripts/*.rb` are thin entrypoints wrapping the bot classes, plus `scripts/publish_training_update.rb`, which commits a changed `database.sqlite` back to the default branch via the GitLab API (`GITLAB_PUSH_TOKEN`) with the message `update trainings`.
+- `crossfit_bot.rb` — interactive bot writing to `database.sqlite`. It asks at 14:00 (after the lunch session) and listens until 10 min after the last tap (45 min max), so a wrong tap can be fixed by tapping the other button; it then writes the answer to `tmp/training_answer.json`.
+- `scripts/*.rb` are thin entrypoints wrapping the bot classes, plus `scripts/publish_training_update.rb`, which applies that answer to the *latest* `database.sqlite` on the default branch (fetched via the GitLab API, `GITLAB_PUSH_TOKEN`) and commits it with `last_commit_id`, retrying on conflict, so changes pushed while the bot was waiting are kept. Commit message: `update trainings`.
 
 ## CI (`.gitlab-ci.yml`)
 - **On every push to the default branch (`master`)**: `build_site` runs `jekyll build`, then `deploy` runs `kamal deploy`. Pushing to `master` *is* deploying — there is no manual deploy step.
