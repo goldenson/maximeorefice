@@ -15,7 +15,7 @@ class CrossfitBot
   DB_FILE = '_data/database.sqlite'
   ANSWER_FILE = 'tmp/training_answer.json'
   MAX_WAIT = 45 * 60
-  CORRECTION_WINDOW = 10 * 60
+  CORRECTION_WINDOW = 3 * 60
   POLL_TIMEOUT = 20
 
   def initialize
