@@ -1,8 +1,14 @@
-image: ruby:latest
+image: ruby:4.0.5  # keep in step with .ruby-version
 
+# Gems, keyed on Gemfile.lock so a dependency change starts a fresh cache. Only
+# build_site saves it (pull-push); the scheduled jobs just read it.
 cache:
+  key:
+    files:
+      - Gemfile.lock
   paths:
     - vendor/
+  policy: pull
 
 stages:
   - build
@@ -10,7 +16,6 @@ stages:
   - scheduled_task
 
 before_script:
-  - gem install bundler
   - bundle config set path 'vendor'
   - bundle install
 
@@ -18,6 +23,13 @@ build_site:
   stage: build
   variables:
     GIT_DEPTH: "0"  # full history: jekyll-last-modified-at reads each file's last commit date
+  cache:
+    key:
+      files:
+        - Gemfile.lock
+    paths:
+      - vendor/
+    policy: pull-push
   script:
     - bundle exec jekyll build
   artifacts:

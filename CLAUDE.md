@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal website at https://maximeorefice.com, built with **Jekyll** (Ruby 3.4.1) and deployed as a static site. The repo also contains standalone Ruby scripts that run as scheduled GitLab CI jobs (Telegram bots), unrelated to the website's HTTP serving.
+Personal website at https://maximeorefice.com, built with **Jekyll** (Ruby 4.0.5, see `.ruby-version`; CI uses the matching `ruby:4.0.5` image) and deployed as a static site. The repo also contains standalone Ruby scripts that run as scheduled GitLab CI jobs (Telegram bots), unrelated to the website's HTTP serving.
 
 ## Commands
 
