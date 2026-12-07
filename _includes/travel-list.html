@@ -1,6 +1,15 @@
-{%- comment -%} Places still to visit, from _data/travels.yml (wishlist), on /voyages/. {%- endcomment -%}
+{%- comment -%}
+  Chips for /voyages/ (voyages.markdown), from _data/travels.yml:
+  include.list = "wishlist" (places still to visit) or "booked" (trips booked, with their month).
+{%- endcomment -%}
+{%- assign month_names = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," -%}
 <ul class="travel-chips">
-  {%- for p in site.data.travels.wishlist %}
+  {%- for p in site.data.travels[include.list] %}
+  {%- if include.list == "booked" %}
+  {%- assign m = p.date | slice: 5, 2 | plus: -1 %}
+  <li class="travel-chip">{% if p.flag %}<span aria-hidden="true">{{ p.flag }}</span> {% endif %}{{ p.name }} <span class="travel-chip-month">{{ month_names[m] }} {{ p.date | slice: 0, 4 }}</span></li>
+  {%- else %}
   <li class="travel-chip travel-chip-todo">{{ p.name }}</li>
+  {%- endif %}
   {%- endfor %}
 </ul>

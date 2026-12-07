@@ -1,6 +1,7 @@
 # Trips shown on /voyages/ (voyages.markdown, _includes/travel-map.html): map, per-year bars and lists.
 # done:     date = month of the trip ("YYYY-MM"), country = ISO code (counts the countries),
 #           coords = [lat, lon], note = the travel note's URL.
+# booked:   trips already booked, { name, flag, date: "YYYY-MM" }; the "Réservé" section only shows when it has some.
 # wishlist: places still to visit (hollow dots on the map).
 
 done:
@@ -29,6 +30,8 @@ done:
   - { name: Venise, flag: 🇮🇹, country: IT, date: "2018-04", coords: [45.44, 12.33], note: /2018/04/01/venise/ }
   - { name: Rome, flag: 🇮🇹, country: IT, date: "2015-12", coords: [41.90, 12.50], note: /2015/12/12/roma/ }
   - { name: Thaïlande, flag: 🇹🇭, country: TH, date: "2013-09", coords: [13.75, 100.50], note: /2013/09/01/thailande/ }
+
+booked: []
 
 wishlist:
   - { name: Turquie, coords: [41.01, 28.98] }
