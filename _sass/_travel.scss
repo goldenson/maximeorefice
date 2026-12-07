@@ -97,8 +97,9 @@
     background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.1) 55%, transparent 100%);
   }
 
-  &:hover img,
-  &:focus-visible img {
+  /* only cards that open a note react to hover */
+  @at-root a#{&}:hover img,
+  a#{&}:focus-visible img {
     transform: scale(1.05);
   }
 }
@@ -121,6 +122,13 @@
   font-weight: 700;
   font-size: 1.05rem;
   line-height: 1.2;
+}
+
+.travel-card-caption {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .travel-card-year {

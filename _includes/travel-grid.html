@@ -1,20 +1,22 @@
 {%- comment -%}
-  Photo cards for the travel notes (posts with topic "Travel"), on /voyages/.
-  The year is the trip's (from _data/travels.yml, matched on the note URL), else the note's date.
+  Photo cards on /voyages/, one per trip in _data/travels.yml (done) that has an image.
+  A trip with a `note` links to it; the others are plain cards (photo, name, year, caption).
 {%- endcomment -%}
-{%- assign travel_posts = site.posts | where: "topic", "Travel" | where_exp: "post", "post.image" -%}
 <ul class="travel-grid">
-  {%- for post in travel_posts %}
-  {%- assign trip = site.data.travels.done | where: "note", post.url | first -%}
-  {%- if trip %}{% assign year = trip.date | slice: 0, 4 %}{% else %}{% assign year = post.date | date: "%Y" %}{% endif %}
+  {%- for t in site.data.travels.done %}
+  {%- if t.image %}
+  {%- assign tag = "div" %}{% if t.note %}{% assign tag = "a" %}{% endif %}
   <li>
-    <a class="travel-card" href="{{ post.url }}">
-      <img src="{{ post.image | relative_url }}" alt="" loading="lazy" decoding="async">
+    <{{ tag }} class="travel-card"{% if t.note %} href="{{ t.note }}"{% endif %}>
+      <img src="{{ t.image | relative_url }}" alt="" loading="lazy" decoding="async">
       <span class="travel-card-text">
-        <span class="travel-card-title">{{ post.title }}</span>
-        <span class="travel-card-year">{{ year }}</span>
+        <span class="travel-card-title"><span aria-hidden="true">{{ t.flag }}</span> {{ t.name }}
+          {%- if t.caption %}<span class="travel-card-caption">{{ t.caption }}</span>{% endif -%}
+        </span>
+        <span class="travel-card-year">{{ t.date | slice: 0, 4 }}</span>
       </span>
-    </a>
+    </{{ tag }}>
   </li>
+  {%- endif %}
   {%- endfor %}
 </ul>

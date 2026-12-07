@@ -1,35 +1,36 @@
 # Trips shown on /voyages/ (voyages.markdown, _includes/travel-map.html): map, per-year bars and lists.
 # done:     date = month of the trip ("YYYY-MM"), country = ISO code (counts the countries),
-#           coords = [lat, lon], note = the travel note's URL.
+#           coords = [lat, lon], image = card photo, caption = optional short line on the card,
+#           note = the travel note's URL, only when there is a note (the card and pin then link to it).
 # booked:   trips already booked, { name, flag, date: "YYYY-MM" }; the "Réservé" section only shows when it has some.
 # wishlist: places still to visit (hollow dots on the map).
 
 done:
-  - { name: Valencia, flag: 🇪🇸, country: ES, date: "2026-10", coords: [39.47, -0.38], note: /2026/10/20/valencia/ }
-  - { name: Casablanca, flag: 🇲🇦, country: MA, date: "2026-09", coords: [33.57, -7.59], note: /2026/09/16/casablanca/ }
-  - { name: Ibiza, flag: 🇪🇸, country: ES, date: "2026-05", coords: [38.91, 1.22], note: /2026/05/15/ibiza/ }
-  - { name: Hurghada, flag: 🇪🇬, country: EG, date: "2026-03", coords: [27.26, 33.81], note: /2026/03/14/hurghada/ }
-  - { name: Bali, flag: 🇮🇩, country: ID, date: "2025-09", coords: [-8.40, 115.19], note: /2025/08/28/bali/ }
-  - { name: Lanzarote, flag: 🇪🇸, country: ES, date: "2025-03", coords: [28.86, -13.83], note: /2025/03/15/lanzarote/ }
-  - { name: Madère, flag: 🇵🇹, country: PT, date: "2024-06", coords: [32.75, -16.95], note: /2024/06/26/madere/ }
-  - { name: USA West Coast, flag: 🇺🇸, country: US, date: "2024-03", coords: [36.6, -116.5], note: /2023/10/03/usa-west-coast/ }
-  - { name: Lausanne, flag: 🇨🇭, country: CH, date: "2024-02", coords: [46.52, 6.63], note: /2024/02/16/suisse/ }
-  - { name: Corse, flag: 🇫🇷, country: FR, date: "2023-05", coords: [42.04, 9.01], note: /2023/05/23/corsica/ }
-  - { name: Milan, flag: 🇮🇹, country: IT, date: "2023-04", coords: [45.46, 9.19], note: /2023/03/22/milano/ }
-  - { name: Porto, flag: 🇵🇹, country: PT, date: "2023-04", coords: [41.15, -8.61], note: /2023/01/31/porto/ }
-  - { name: Taghazout, flag: 🇲🇦, country: MA, date: "2023-02", coords: [30.54, -9.71], note: /2023/02/22/taghazout/ }
-  - { name: Zurich, flag: 🇨🇭, country: CH, date: "2022-10", coords: [47.37, 8.54], note: /2022/10/16/zurich/ }
-  - { name: Tessin, flag: 🇨🇭, country: CH, date: "2022-10", coords: [46.17, 8.80], note: /2022/04/19/ticino/ }
-  - { name: Naples, flag: 🇮🇹, country: IT, date: "2022-06", coords: [40.85, 14.27], note: /2022/02/24/napoli/ }
-  - { name: Lisbonne, flag: 🇵🇹, country: PT, date: "2022-04", coords: [38.72, -9.14], note: /2022/02/24/lisboa/ }
-  - { name: Montréal, flag: 🇨🇦, country: CA, date: "2021-10", coords: [45.50, -73.57], note: /2021/10/29/montreal/ }
-  - { name: Gaspésie, flag: 🇨🇦, country: CA, date: "2021-07", coords: [48.83, -64.48], note: /2021/07/01/gaspesie/ }
-  - { name: Rocheuses canadiennes, flag: 🇨🇦, country: CA, date: "2021-05", coords: [51.18, -115.57], note: /2021/05/01/rocheuses/ }
-  - { name: Mexique, flag: 🇲🇽, country: MX, date: "2019-10", coords: [20.63, -87.08], note: /2019/10/01/mexique/ }
-  - { name: New York, flag: 🇺🇸, country: US, date: "2019-09", coords: [40.71, -74.01], note: /2019/09/01/new-york/ }
-  - { name: Venise, flag: 🇮🇹, country: IT, date: "2018-04", coords: [45.44, 12.33], note: /2018/04/01/venise/ }
-  - { name: Rome, flag: 🇮🇹, country: IT, date: "2015-12", coords: [41.90, 12.50], note: /2015/12/12/roma/ }
-  - { name: Thaïlande, flag: 🇹🇭, country: TH, date: "2013-09", coords: [13.75, 100.50], note: /2013/09/01/thailande/ }
+  - { name: Valencia, flag: 🇪🇸, country: ES, date: "2026-10", coords: [39.47, -0.38], image: /assets/images/posts/valencia.jpg, caption: Conférence }
+  - { name: Casablanca, flag: 🇲🇦, country: MA, date: "2026-09", coords: [33.57, -7.59], image: /assets/images/posts/casablanca.jpg, caption: Mariage }
+  - { name: Ibiza, flag: 🇪🇸, country: ES, date: "2026-05", coords: [38.91, 1.22], image: /assets/images/posts/ibiza.jpg, note: /2026/05/15/ibiza/ }
+  - { name: Hurghada, flag: 🇪🇬, country: EG, date: "2026-03", coords: [27.26, 33.81], image: /assets/images/posts/hurghada.jpg, note: /2026/03/14/hurghada/ }
+  - { name: Bali, flag: 🇮🇩, country: ID, date: "2025-09", coords: [-8.40, 115.19], image: /assets/images/posts/bali.jpeg, note: /2025/08/28/bali/ }
+  - { name: Lanzarote, flag: 🇪🇸, country: ES, date: "2025-03", coords: [28.86, -13.83], image: /assets/images/posts/lanzarote.jpg, note: /2025/03/15/lanzarote/ }
+  - { name: Madère, flag: 🇵🇹, country: PT, date: "2024-06", coords: [32.75, -16.95], image: /assets/images/posts/madere.jpg, note: /2024/06/26/madere/ }
+  - { name: USA West Coast, flag: 🇺🇸, country: US, date: "2024-03", coords: [36.6, -116.5], image: /assets/images/posts/westcoast.jpeg, note: /2023/10/03/usa-west-coast/ }
+  - { name: Lausanne, flag: 🇨🇭, country: CH, date: "2024-02", coords: [46.52, 6.63], image: /assets/images/posts/switzerland.jpg, note: /2024/02/16/suisse/ }
+  - { name: Corse, flag: 🇫🇷, country: FR, date: "2023-05", coords: [42.04, 9.01], image: /assets/images/posts/corsica.jpg, note: /2023/05/23/corsica/ }
+  - { name: Milan, flag: 🇮🇹, country: IT, date: "2023-04", coords: [45.46, 9.19], image: /assets/images/posts/milano.jpg, note: /2023/03/22/milano/ }
+  - { name: Porto, flag: 🇵🇹, country: PT, date: "2023-04", coords: [41.15, -8.61], image: /assets/images/posts/porto.jpg, note: /2023/01/31/porto/ }
+  - { name: Taghazout, flag: 🇲🇦, country: MA, date: "2023-02", coords: [30.54, -9.71], image: /assets/images/posts/taghazout.jpg, note: /2023/02/22/taghazout/ }
+  - { name: Zurich, flag: 🇨🇭, country: CH, date: "2022-10", coords: [47.37, 8.54], image: /assets/images/posts/zurich.jpg, note: /2022/10/16/zurich/ }
+  - { name: Tessin, flag: 🇨🇭, country: CH, date: "2022-10", coords: [46.17, 8.80], image: /assets/images/posts/ticino.jpg, note: /2022/04/19/ticino/ }
+  - { name: Naples, flag: 🇮🇹, country: IT, date: "2022-06", coords: [40.85, 14.27], image: /assets/images/posts/napoli.jpg, note: /2022/02/24/napoli/ }
+  - { name: Lisbonne, flag: 🇵🇹, country: PT, date: "2022-04", coords: [38.72, -9.14], image: /assets/images/posts/lisboa.jpg, note: /2022/02/24/lisboa/ }
+  - { name: Montréal, flag: 🇨🇦, country: CA, date: "2021-10", coords: [45.50, -73.57], image: /assets/images/posts/montreal.jpg, note: /2021/10/29/montreal/ }
+  - { name: Gaspésie, flag: 🇨🇦, country: CA, date: "2021-07", coords: [48.83, -64.48], image: /assets/images/posts/gaspesie.jpg }
+  - { name: Rocheuses canadiennes, flag: 🇨🇦, country: CA, date: "2021-05", coords: [51.18, -115.57], image: /assets/images/posts/rocheuses.jpg }
+  - { name: Mexique, flag: 🇲🇽, country: MX, date: "2019-10", coords: [20.63, -87.08], image: /assets/images/posts/mexique.jpg }
+  - { name: New York, flag: 🇺🇸, country: US, date: "2019-09", coords: [40.71, -74.01], image: /assets/images/posts/new-york.jpg }
+  - { name: Venise, flag: 🇮🇹, country: IT, date: "2018-04", coords: [45.44, 12.33], image: /assets/images/posts/venise.jpg }
+  - { name: Rome, flag: 🇮🇹, country: IT, date: "2015-12", coords: [41.90, 12.50], image: /assets/images/posts/roma.jpg, note: /2015/12/12/roma/ }
+  - { name: Thaïlande, flag: 🇹🇭, country: TH, date: "2013-09", coords: [13.75, 100.50], image: /assets/images/posts/thailande.jpg }
 
 booked: []
 
