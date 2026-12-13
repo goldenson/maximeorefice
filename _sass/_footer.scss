@@ -1,7 +1,7 @@
 .site-footer {
   border-top: 1px solid var(--border);
-  margin-top: 4rem;
-  padding: 2rem 0;
+  margin-top: var(--space-8);
+  padding: var(--space-6) 0;
 }
 
 .scroll-top {
@@ -17,13 +17,14 @@
   border: 1px solid var(--border);
   border-radius: 50%;
   background: var(--background);
-  color: var(--foreground);
+  box-shadow: var(--shadow-sm);
+  color: var(--muted);
   text-decoration: none;
-  transition: color var(--transition), border-color var(--transition);
+  transition: color var(--transition), box-shadow var(--transition);
 
   &:hover {
-    color: var(--accent);
-    border-color: var(--accent);
+    color: var(--accent-text);
+    box-shadow: var(--shadow-md);
     text-decoration: none;
   }
 }
@@ -32,8 +33,9 @@
   list-style: none;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin: 0 0 1rem;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  margin-left: calc(var(--space-2) * -1); /* optically align the icons with the text below */
   padding: 0;
 }
 
@@ -57,18 +59,28 @@ footer ul > li > a {
   height: 28px;
 }
 
+/* Icons sit quieter than content: muted at rest, full color on hover */
 li .social-icon {
+  padding: var(--space-1);
+  border-radius: var(--radius);
+  transition: background-color var(--transition);
+
   path {
-    fill: var(--clr-link);
+    fill: var(--muted);
+    transition: fill var(--transition);
+  }
+
+  &:hover {
+    background: var(--surface);
   }
 
   &:hover path {
-    fill: var(--clr-accent);
+    fill: var(--foreground);
   }
 }
 
 .page__footer-copyright {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   padding-bottom: 0;
 }

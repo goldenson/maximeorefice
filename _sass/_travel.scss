@@ -1,9 +1,9 @@
 /* ---------- Travel notes ---------- */
 .travel-hero {
   position: relative;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  margin-bottom: calc(var(--padding) * 3);
+  margin-bottom: var(--space-6);
 }
 
 .travel-cover {
@@ -19,13 +19,14 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: calc(var(--padding) * 2);
+  padding: var(--space-5);
   background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.05) 65%, transparent 100%);
 }
 
 .travel-title {
   color: #fff;
-  margin-bottom: calc(var(--padding) * 0.5);
+  margin-bottom: var(--space-1);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
 }
 
 .travel-meta {
@@ -33,23 +34,18 @@
   margin-bottom: 0;
 }
 
-.travel-content h2 {
-  margin-top: calc(var(--padding) * 3);
-  padding-left: 0.6rem;
-  border-left: 4px solid var(--accent);
-  border-bottom: none;
-}
-
+/* Sections are marked by space and size; the accent is kept for the
+   small h3 labels so it doesn't compete with itself. */
 .travel-content h3 {
   display: inline-block;
   font-style: normal;
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  padding: 0.35rem 0.8rem;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: var(--space-1) var(--space-3);
   border-radius: 999px;
 }
 
@@ -57,16 +53,16 @@
    table on a travel page) so the headline cost stands out. */
 .travel-content .table-scroll:last-of-type table tr:last-child td {
   font-weight: 700;
-  color: var(--accent);
-  border-top: 2px solid var(--accent);
+  color: var(--accent-text);
+  border-top: 1px solid var(--border-strong);
 }
 
 /* ---------- Travel grid on /notes/ ---------- */
 .travel-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: calc(var(--padding) * 1.2);
-  margin: 0 0 calc(var(--padding) * 1.5);
+  gap: var(--space-3);
+  margin: 0 0 var(--space-7);
   padding: 0;
   list-style: none;
 
@@ -77,9 +73,9 @@
   position: relative;
   display: block;
   aspect-ratio: 4 / 3;
-  border-radius: 8px;
+  border-radius: var(--radius);
   overflow: hidden;
-  background: var(--border);
+  background: var(--surface-2);
   text-decoration: none;
 
   img {
@@ -113,26 +109,27 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.6rem 0.8rem;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
   color: #fff;
 }
 
 .travel-card-title {
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: var(--text-base);
   line-height: 1.2;
 }
 
 .travel-card-caption {
   display: block;
-  font-size: 0.8rem;
+  margin-top: 2px;
+  font-size: var(--text-xs);
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .travel-card-year {
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
   color: rgba(255, 255, 255, 0.75);
   font-variant-numeric: tabular-nums;
 }
@@ -141,16 +138,15 @@
 @media (max-width: 600px) {
   .travel-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: calc(var(--padding) * 0.8);
+    gap: var(--space-2);
   }
 
   .travel-card-text {
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
-    padding: 0.45rem 0.55rem;
+    padding: var(--space-2) var(--space-3);
   }
 
-  .travel-card-title { font-size: 0.9rem; }
-  .travel-card-year { font-size: 0.7rem; }
+  .travel-card-title { font-size: var(--text-sm); }
 }

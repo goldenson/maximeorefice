@@ -53,8 +53,48 @@ $base-font-family: "Atkinson", ui-sans-serif, system-ui, -apple-system, BlinkMac
   --font-sans: "Atkinson", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
+  /* Accent shades (Refactoring UI: pick real shades, never opacity/black mixes).
+     --accent stays the brand orange for fills (bars, heatmap, pins);
+     text and filled buttons use darker shades that meet WCAG AA. */
+  --accent-text: #c44c00;   /* 4.7:1 on --background */
+  --accent-fill: #c94f00;   /* white text on it: 4.6:1 */
+  --accent-fill-hover: #ad4400;
+  --accent-soft: #fff1e6;   /* tinted background for pills */
+  --on-accent: #ffffff;
+
+  /* Neutral shades derived from the foreground, for surfaces and empty marks */
+  --surface: color-mix(in srgb, var(--foreground) 4%, var(--background));
+  --surface-2: color-mix(in srgb, var(--foreground) 10%, var(--background));
+  --border-strong: color-mix(in srgb, var(--foreground) 18%, var(--background));
+
+  /* Spacing scale (4px base): use these instead of ad-hoc values */
+  --space-1: 0.25rem;  /*  4 */
+  --space-2: 0.5rem;   /*  8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+
+  /* Type scale: nothing smaller than --text-xs */
+  --text-xs: 0.75rem;   /* 12 */
+  --text-sm: 0.875rem;  /* 14 */
+  --text-base: 1.0625rem; /* 17 */
+  --text-lg: 1.25rem;   /* 20 */
+  --text-xl: 1.5rem;    /* 24 */
+  --text-2xl: 1.875rem; /* 30 */
+  --text-3xl: 2.25rem;  /* 36 */
+
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 12px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.06), 0 6px 16px rgba(0, 0, 0, 0.12);
+
   --padding: 10px;
-  --transition: ease 0.3s;
+  --transition: ease 0.2s;
 }
 
 /* Apply the dark palette (see _darkmode.scss) on OS preference,
@@ -75,7 +115,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 1.0625rem; /* 17px */
+  font-size: var(--text-base);
   line-height: 1.7;
   letter-spacing: -0.01em;
   text-align: left;
@@ -109,8 +149,39 @@ h1, h2, h3, h4 {
 }
 
 h1, .hello, .page-heading {
-  font-size: 2.25rem;
+  font-size: var(--text-3xl);
   text-align: left;
+}
+
+h2 { font-size: var(--text-2xl); }
+h3 { font-size: var(--text-xl); }
+h4 { font-size: var(--text-lg); }
+
+/* More space above a heading than below it, so it groups with
+   the content it introduces (Refactoring UI: space defines groups). */
+.post-content {
+  h2 { margin-top: var(--space-7); margin-bottom: var(--space-4); }
+  h3 { margin-top: var(--space-6); margin-bottom: var(--space-3); }
+  h4 { margin-top: var(--space-5); margin-bottom: var(--space-2); }
+
+  > :first-child { margin-top: 0; }
+
+  /* Comfortable measure (~70 characters) for running text; tables,
+     images and code keep the full column width. */
+  > p:not(:has(img)),
+  > ul:not([class]),
+  > ol:not([class]),
+  > blockquote {
+    max-width: 68ch;
+  }
+}
+
+.post-header {
+  margin-bottom: var(--space-6);
+}
+
+.post-title {
+  margin-bottom: var(--space-2);
 }
 
 h3 {
@@ -127,26 +198,31 @@ a {
   transition: color var(--transition), text-decoration-color var(--transition);
 
   &:hover {
-    color: var(--accent);
-    text-decoration-color: var(--accent);
+    color: var(--accent-text);
+    text-decoration-color: var(--accent-text);
   }
 
   &:visited {
     color: inherit;
 
     &:hover {
-      color: var(--accent);
+      color: var(--accent-text);
     }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 }
 
 /* ---------- Blockquotes ---------- */
 blockquote {
   border-left: 3px solid var(--accent);
-  padding-left: 1rem;
+  padding-left: var(--space-4);
   margin-left: 0;
-  color: var(--foreground);
-  opacity: 0.85;
+  color: var(--muted);
   font-style: normal;
 }
 
@@ -228,7 +304,8 @@ table {
   border-collapse: collapse;
   border: none;
   color: var(--foreground);
-  font-size: 0.95rem;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Wide tables scroll horizontally instead of crushing on mobile.
@@ -253,19 +330,25 @@ table td {
   border-bottom: 1px solid var(--border);
 }
 
+/* Headers are labels, not content: smaller and quieter than the data. */
 table th {
   background: transparent;
-  border-bottom: 2px solid var(--border);
+  border-bottom: 1px solid var(--border-strong);
+  color: var(--muted);
+  font-size: var(--text-xs);
   font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
+/* Row dividers already separate rows: no zebra on top (fewer borders/fills). */
 table tr,
 table tbody tr:nth-child(2n) {
   background: transparent;
 }
 
-table tbody tr:nth-child(2n) {
-  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+table tbody tr:last-child td {
+  border-bottom: none;
 }
 
 hr {
@@ -309,7 +392,7 @@ hr {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.25rem 1rem;
-  padding: 0.45rem 0;
+  padding: var(--space-2) 0;
   border-bottom: 1px solid var(--border);
 
   &:last-child {
@@ -327,45 +410,50 @@ hr {
 
 .post-item-meta {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .notes-toc {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: calc(var(--padding) * 3);
+  gap: var(--space-2);
+  margin-bottom: var(--space-7);
 }
 
 .notes-toc a {
   display: inline-flex;
   align-items: center;
   line-height: 1;
-  padding: 0.3rem 0.8rem;
-  border: 1px solid var(--border);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
   border-radius: 999px;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   text-decoration: none;
+  transition: background-color var(--transition), color var(--transition);
 
   &:hover {
-    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-text);
   }
 }
 
 .notes-toc-count {
-  margin-left: 0.4rem;
-  font-size: 0.75rem;
+  margin-left: var(--space-2);
+  font-size: var(--text-xs);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
+/* Groups are separated by space alone: the heading already marks the break. */
 .notes-group h2 {
-  margin-bottom: calc(var(--padding) * 1.5);
+  margin-top: 0;
+  margin-bottom: var(--space-3);
+  font-size: var(--text-xl);
+  scroll-margin-top: var(--space-5);
 }
 
 .notes-group + .notes-group {
-  margin-top: calc(var(--padding) * 3);
-  padding-top: calc(var(--padding) * 3);
-  border-top: 1px solid var(--border);
+  margin-top: var(--space-7);
 }

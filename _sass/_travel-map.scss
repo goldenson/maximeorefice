@@ -1,13 +1,13 @@
 /* ---------- /voyages/: map + lists (_includes/travel-map.html, travel-list.html) ---------- */
 .stat-years-compact {
-  gap: 0.35rem;
+  gap: var(--space-1);
 
   li { width: 1.7rem; }
 }
 
 .travel-map {
   position: relative;
-  margin: 0 0 2rem;
+  margin: 0 0 var(--space-7);
 
   > input { position: absolute; opacity: 0; pointer-events: none; }
 }
@@ -20,31 +20,37 @@
 
 .travel-map-switch {
   display: inline-flex;
-  gap: 0.25rem;
-  margin-bottom: 0.6rem;
-  padding: 0.2rem;
-  border: 1px solid var(--border);
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+  padding: var(--space-1);
+  background: var(--surface);
   border-radius: 999px;
 
   label {
-    padding: 0.3rem 0.8rem;
+    padding: var(--space-1) var(--space-3);
     border-radius: 999px;
-    font-size: 0.8rem;
+    font-size: var(--text-sm);
     font-weight: 700;
     color: var(--muted);
     cursor: pointer;
+    transition: color var(--transition);
+
+    &:hover { color: var(--foreground); }
   }
 }
 
+/* Segmented control: the selected segment is a raised neutral "tab",
+   so the accent stays reserved for the data (pins). */
 #travel-map-world:checked ~ .travel-map-switch label[for="travel-map-world"],
 #travel-map-europe:checked ~ .travel-map-switch label[for="travel-map-europe"] {
-  background: var(--clr-accent);
-  color: #fff;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: var(--shadow-sm);
 }
 
 #travel-map-world:focus-visible ~ .travel-map-switch label[for="travel-map-world"],
 #travel-map-europe:focus-visible ~ .travel-map-switch label[for="travel-map-europe"] {
-  outline: 2px solid var(--clr-accent);
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
 
@@ -52,9 +58,8 @@
   display: none;
   width: 100%;
   height: auto;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--foreground) 4%, var(--background));
+  border-radius: var(--radius-lg);
+  background: var(--surface);
 }
 
 #travel-map-world:checked ~ .travel-map-view-world,
@@ -63,7 +68,7 @@
 }
 
 .travel-map .land {
-  fill: color-mix(in srgb, var(--foreground) 24%, var(--background));
+  fill: var(--border-strong);
   stroke: var(--background);
   stroke-width: 0.5px;
   vector-effect: non-scaling-stroke;
@@ -93,9 +98,9 @@ a:focus-visible .pin-done {
 
 .travel-map-legend {
   display: flex;
-  gap: 1rem;
-  margin: 0.5rem 0 0;
-  font-size: 0.8rem;
+  gap: var(--space-4);
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
   color: var(--muted);
 
   .dot {
@@ -115,7 +120,7 @@ a:focus-visible .pin-done {
 .travel-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -124,29 +129,31 @@ a:focus-visible .pin-done {
 }
 
 /* the wishlist sits directly under a heading */
-.post-content > .travel-chips { margin-bottom: 2rem; }
+.post-content > .travel-chips { margin-bottom: var(--space-6); }
 
 .travel-chip {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.3rem;
-  padding: 0.25rem 0.7rem;
-  border: 1px solid var(--border);
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
   border-radius: 999px;
-  font-size: 0.9rem;
+  background: var(--surface);
+  font-size: var(--text-sm);
   color: var(--foreground);
   text-decoration: none;
-  transition: border-color var(--transition);
+  transition: background-color var(--transition);
 
   &:visited { color: var(--foreground); }
 
   @at-root a#{&}:hover {
-    border-color: var(--clr-accent);
+    background: var(--surface-2);
     text-decoration: none;
   }
 }
 
+/* Not visited yet: outline only, quieter text */
 .travel-chip-todo {
-  border-style: dashed;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
   color: var(--muted);
 }

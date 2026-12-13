@@ -5,17 +5,16 @@ $heat-month-col: calc((53 * (#{$heat-cell} + #{$heat-gap})) / 12);
 
 .heatmap-year {
   border-top: 1px solid var(--border);
-  padding-top: 0.5rem;
-  margin-bottom: 0.5rem;
+  padding: var(--space-2) 0;
 }
 
 .heatmap-year > summary {
   display: flex;
   align-items: baseline;
-  gap: 0.6rem;
+  gap: var(--space-3);
   list-style: none;
   cursor: pointer;
-  padding: 0.4rem 0;
+  padding: var(--space-2) 0;
   transition: color var(--transition);
 
   &::-webkit-details-marker {
@@ -31,7 +30,7 @@ $heat-month-col: calc((53 * (#{$heat-cell} + #{$heat-gap})) / 12);
   }
 
   &:hover {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 }
 
@@ -42,13 +41,14 @@ $heat-month-col: calc((53 * (#{$heat-cell} + #{$heat-gap})) / 12);
 .heatmap-year-name {
   font-weight: 700;
   font-style: italic;
-  font-size: 1.3rem;
+  font-size: var(--text-lg);
   letter-spacing: -0.02em;
 }
 
 .heatmap-year-count {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
 }
 
 .heatmap {
@@ -66,9 +66,8 @@ $heat-month-col: calc((53 * (#{$heat-cell} + #{$heat-gap})) / 12);
   display: grid;
   grid-template-columns: repeat(12, $heat-month-col);
   padding-left: calc(#{$heat-day-col} + 5px); /* align over the cells */
-  margin-bottom: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 
@@ -96,8 +95,7 @@ $heat-month-col: calc((53 * (#{$heat-cell} + #{$heat-gap})) / 12);
 .heatmap-days span {
   display: block;
   line-height: $heat-cell;
-  font-size: 0.65rem;
-  font-weight: 600;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 
@@ -112,7 +110,7 @@ $heat-month-col: calc((53 * (#{$heat-cell} + #{$heat-gap})) / 12);
   width: $heat-cell;
   height: $heat-cell;
   /* theme-aware empty cell: subtle in both light and dark */
-  background-color: color-mix(in srgb, var(--foreground) 10%, var(--background));
+  background-color: var(--surface-2);
   border-radius: 2px;
   transition: background-color 0.3s;
 }
@@ -124,18 +122,18 @@ $heat-month-col: calc((53 * (#{$heat-cell} + #{$heat-gap})) / 12);
 /* days after the build date: not missed, just not there yet */
 .heatmap-day.future {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 10%, var(--background));
+  box-shadow: inset 0 0 0 1px var(--surface-2);
 }
 
 .heatmap-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1.6rem;
-  margin: 0.2rem 0 1rem;
+  gap: var(--space-2) var(--space-6);
+  margin: var(--space-1) 0 var(--space-4);
 
-  div { display: flex; flex-direction: column; }
-  dt { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-  dd { margin: 0; font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  div { display: flex; flex-direction: column; gap: var(--space-1); }
+  dt { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); line-height: 1.2; }
+  dd { margin: 0; font-size: var(--text-xl); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
 }
 
 .heatmap-day { position: relative; }
@@ -147,10 +145,11 @@ $heat-month-col: calc((53 * (#{$heat-cell} + #{$heat-gap})) / 12);
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
-  padding: 3px 7px;
-  border-radius: 4px;
-  font-size: 0.7rem;
-  font-weight: 600;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  font-size: var(--text-xs);
+  font-weight: 700;
   color: var(--background);
   background: var(--foreground);
   pointer-events: none;
@@ -158,12 +157,13 @@ $heat-month-col: calc((53 * (#{$heat-cell} + #{$heat-gap})) / 12);
 }
 
 .heatmap-competitions {
-  margin: -0.5rem 0 1.4rem;
+  margin: 0 0 var(--space-5);
 
   h4 {
-    margin: 0 0 0.5rem;
-    font-size: 0.7rem;
-    font-weight: 600;
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-xs);
+    font-style: normal;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--muted);
@@ -172,7 +172,7 @@ $heat-month-col: calc((53 * (#{$heat-cell} + #{$heat-gap})) / 12);
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: var(--space-2);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -184,33 +184,39 @@ $heat-month-col: calc((53 * (#{$heat-cell} + #{$heat-gap})) / 12);
 .competition {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  gap: var(--space-1);
   min-width: 5.5rem;
-  padding: 0.45rem 0.75rem 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--surface);
   text-decoration: none;
   color: var(--foreground);
-  transition: border-color var(--transition), color var(--transition);
+  transition: background-color var(--transition);
 
-  &:hover { border-color: var(--accent); }
+  &:visited { color: var(--foreground); }
+
+  @at-root a#{&}:hover { background: var(--surface-2); text-decoration: none; }
 }
 
 .competition-label {
-  font-size: 0.65rem;
-  font-weight: 600;
+  font-size: var(--text-xs);
+  line-height: 1.2;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--muted);
 }
 
 .competition-value {
-  font-size: 1rem;
+  font-size: var(--text-base);
+  line-height: 1.2;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
+/* A race isn't an Open score: an outline instead of a fill tells them apart */
 .competition-race {
-  border-style: dashed;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
 }

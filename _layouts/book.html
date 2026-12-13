@@ -45,39 +45,40 @@ layout: default
     </ol>
   </div>
 
-  <h2>En cours 📖</h2>
-  {% for book in site.data.books %} {% if book.finished_at == nil %}
-  <div class="book-container">
-    <div class="book-item">
-      <span class="fs-20">→ </span><a href="{{ book.url }}">{{ book.title }}</a>
-      <span class="book-by-author">
-        de {{ book.author }}{% if book.started_at != nil %}{% assign m = book.started_at | date: "%m" | plus: -1 %} · commencé en {{ month_names[m] }} {{ book.started_at | date: "%Y" }}{% endif %}</span>
+  <h2 class="book-section-title">En cours</h2>
+  <div class="book-list">
+  {% for book in site.data.books %}{% if book.finished_at == nil %}
+  <article class="book">
+    <a class="book-cover-link" href="{{ book.url }}" tabindex="-1" aria-hidden="true">
+      <img class="book-cover" src="/assets/images/covers/{{ book.title | slugify }}.jpg" alt="" loading="lazy" decoding="async" />
+    </a>
+    <div class="book-body">
+      <h3 class="book-title"><a href="{{ book.url }}">{{ book.title }}</a></h3>
+      <p class="book-meta">
+        {{ book.author }}{% if book.started_at != nil %}{% assign m = book.started_at | date: "%m" | plus: -1 %} · commencé en {{ month_names[m] }} {{ book.started_at | date: "%Y" }}{% endif %}
+      </p>
       <p class="book-comment">{{ book.comment }}</p>
     </div>
-    <div class="book-item-cover">
-      <a class="book-cover-link" href="{{ book.url }}">
-        <img class="book-cover" src="/assets/images/covers/{{ book.title | slugify }}.jpg" alt="Cover {{ book.title }}" loading="lazy" decoding="async" />
-      </a>
-    </div>
+  </article>
+  {% endif %}{% endfor %}
   </div>
-  {% endif %} {% endfor %}
 
-  <h2>Finis 📚</h2>
-  <div id="finished-books" class="paginated-list">
+  <h2 class="book-section-title">Finis</h2>
+  <div id="finished-books" class="book-list paginated-list">
   {% for book in finished_books %}
-  <div class="book-container">
-    <div class="book-item">
-      <span>
-        {% for grade in (1..5) %} {% if grade <= book.grade %} ★ {% else %} ☆ {% endif %} {% endfor %} </span>
-          <span class="fs-20">→ </span><a href="{{ book.url }}">{{ book.title }}</a>
-          <span class="book-by-author">
-            de {{ book.author }}{% assign m = book.finished_at | date: "%m" | plus: -1 %} · lu en {{ month_names[m] }} {{ book.finished_at | date: "%Y" }}</span>
-          <p class="book-comment">{{ book.comment }}</p>
-    </div>
-    <a class="book-cover-link" href="{{ book.url }}">
-      <img class="book-cover" src="/assets/images/covers/{{ book.title | slugify }}.jpg" alt="Cover {{ book.title }}" loading="lazy" decoding="async" />
+  <article class="book">
+    <a class="book-cover-link" href="{{ book.url }}" tabindex="-1" aria-hidden="true">
+      <img class="book-cover" src="/assets/images/covers/{{ book.title | slugify }}.jpg" alt="" loading="lazy" decoding="async" />
     </a>
-  </div>
+    <div class="book-body">
+      <h3 class="book-title"><a href="{{ book.url }}">{{ book.title }}</a></h3>
+      <p class="book-meta">
+        <span class="book-grade" role="img" aria-label="{{ book.grade }} sur 5">{% for grade in (1..5) %}<span class="{% if grade <= book.grade %}on{% else %}off{% endif %}">★</span>{% endfor %}</span>
+        {{ book.author }}{% assign m = book.finished_at | date: "%m" | plus: -1 %} · lu en {{ month_names[m] }} {{ book.finished_at | date: "%Y" }}
+      </p>
+      <p class="book-comment">{{ book.comment }}</p>
+    </div>
+  </article>
   {% endfor %}
   </div>
   <nav id="finished-books-pagination" class="pagination" aria-label="Pagination des livres finis"></nav>

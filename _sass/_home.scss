@@ -1,109 +1,129 @@
 /* ---------- Home ---------- */
 .hero {
-  padding-top: calc(var(--padding) * 2);
-  margin-bottom: calc(var(--padding) * 4);
+  padding-top: var(--space-6);
+  margin-bottom: var(--space-7);
+
+  > p { max-width: 60ch; }
 }
 
 .hello {
-  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-size: clamp(2.5rem, 8vw, 3.5rem);
   line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-2);
 }
 
 .tagline {
-  margin-top: calc(var(--padding) * -1);
   color: var(--muted);
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-5);
 }
 
 .accent-text {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 700;
 }
 
 .home-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: calc(var(--padding) * 3);
+  gap: var(--space-3);
+  margin-top: var(--space-6);
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   line-height: 1;
-  padding: 0.6rem 1.25rem;
-  border: 1px solid var(--border);
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid var(--border-strong);
   border-radius: 999px;
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: var(--text-sm);
   font-weight: 700;
-  transition: all var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 
-  &:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+  /* Secondary actions: outlined, no color until hovered */
+  &:hover,
+  &:visited:hover {
+    background: var(--surface);
+    color: var(--foreground);
     text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
   }
 }
 
+/* Primary action: the only filled button, in a shade that keeps white text readable */
 .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-sm);
 
   &:visited {
-    color: #fff;
+    color: var(--on-accent);
   }
 
   &:hover,
   &:visited:hover {
-    color: #fff;
-    opacity: 0.9;
+    background: var(--accent-fill-hover);
+    border-color: var(--accent-fill-hover);
+    color: var(--on-accent);
   }
 }
 
 /* ---------- En ce moment (_includes/now.html) ---------- */
 .now {
-  margin-top: calc(var(--padding) * 4);
+  margin-top: var(--space-7);
 }
 
 .now-title {
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-3);
 }
 
 .now-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: var(--space-3);
 }
 
 .now-card {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  padding: 0.9rem 1rem;
+  gap: var(--space-1);
+  padding: var(--space-4);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
+  background: var(--background);
   color: var(--foreground);
   text-decoration: none;
-  transition: border-color var(--transition);
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
 
   &:visited { color: var(--foreground); }
 
+  /* Lift on hover: depth says "clickable" better than a colored border */
   &:hover {
-    border-color: var(--accent);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
     text-decoration: none;
   }
 }
 
 .now-label {
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
   color: var(--muted);
+  margin-bottom: var(--space-1);
 }
 
 .now-main {
@@ -114,14 +134,15 @@
 
 .now-sub {
   display: block;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
+  line-height: 1.4;
   color: var(--muted);
 }
 
 .now-book {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--space-3);
 }
 
 .now-cover {
@@ -129,21 +150,22 @@
   width: 40px;
   height: 60px;
   object-fit: cover;
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
 }
 
 .now-week {
   display: flex;
-  gap: 4px;
+  gap: var(--space-1);
   margin-top: auto;
-  padding-top: 0.4rem;
+  padding-top: var(--space-2);
 }
 
 .now-day {
   width: 14px;
   height: 14px;
   border-radius: 3px;
-  background-color: color-mix(in srgb, var(--foreground) 10%, var(--background));
+  background-color: var(--surface-2);
 
   &.on { background-color: var(--clr-accent); }
 }

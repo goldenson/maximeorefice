@@ -8,6 +8,11 @@
   --clr-link: var(--foreground);
   --clr-darkmode: var(--accent);
   --clr-code: var(--clr-code-dark);
+  /* on a dark background the brand orange is already readable (6:1) */
+  --accent-text: var(--accent);
+  --accent-soft: #3a2414;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.45);
 }
 
 /* Manual toggle wins over the OS preference: `.darkmode` forces dark,

@@ -13,7 +13,7 @@
   transition: color var(--transition);
 
   &:hover {
-    color: var(--accent);
+    color: var(--accent-text);
     text-decoration: none;
     border-bottom: none;
   }
@@ -24,8 +24,7 @@
   height: 44px;
   display: block;
   border-radius: 12px;
-  opacity: 0.8;
-  transition: transform var(--transition), opacity var(--transition);
+  transition: transform var(--transition);
 }
 
 .site-title {
@@ -42,7 +41,6 @@
 
     .logo-mark {
       transform: scale(1.06);
-      opacity: 1;
     }
   }
 }
@@ -54,17 +52,39 @@
   align-items: center;
 }
 
+.nav-flex-container {
+  min-height: 64px;
+}
+
 .nav-link {
   display: flex;
   flex-flow: row wrap;
+  gap: var(--space-1);
 }
 
+/* Bigger hit areas without changing the visual rhythm */
 .nav-link-item {
-  margin: 10px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  transition: color var(--transition), background-color var(--transition);
+
+  &:visited { color: var(--muted); }
+
+  &:hover,
+  &:visited:hover {
+    color: var(--foreground);
+    background: var(--surface);
+  }
 }
 
-.nav-link .active {
-  color: var(--clr-accent);
+/* Current section: stronger text + a soft tinted background (not just a color shift) */
+.nav-link .active,
+.nav-link .active:visited {
+  color: var(--accent-text);
+  background: var(--accent-soft);
 }
 
 /* Theme toggle: moon (light) / sun (dark) cross-fade, steipete-style */
@@ -82,8 +102,11 @@
   justify-content: center;
   transition: color var(--transition);
 
+  border-radius: var(--radius);
+
   &:hover {
-    color: var(--accent);
+    color: var(--accent-text);
+    background: var(--surface);
   }
 
   svg {
