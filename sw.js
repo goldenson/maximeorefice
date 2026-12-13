@@ -16,8 +16,8 @@ const PRECACHE_URLS = [
   '/assets/tables.js?v=' + VERSION,
   '/assets/reading-progress.js?v=' + VERSION,
   '/assets/books-pagination.js?v=' + VERSION,
-  '/assets/fonts/atkinson-bold.woff',
-  '/assets/fonts/atkinson-regular.woff',
+  '/assets/fonts/atkinson-bold.woff2',
+  '/assets/fonts/atkinson-regular.woff2',
   {% for post in site.posts %}'{{ post.url }}',
   {% endfor %}
 ];

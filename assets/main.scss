@@ -20,7 +20,8 @@ $base-font-family: "Atkinson", ui-sans-serif, system-ui, -apple-system, BlinkMac
 /* ---------- Atkinson Hyperlegible (self-hosted) ---------- */
 @font-face {
   font-family: "Atkinson";
-  src: url("/assets/fonts/atkinson-regular.woff") format("woff");
+  src: url("/assets/fonts/atkinson-regular.woff2") format("woff2"),
+       url("/assets/fonts/atkinson-regular.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -28,7 +29,8 @@ $base-font-family: "Atkinson", ui-sans-serif, system-ui, -apple-system, BlinkMac
 
 @font-face {
   font-family: "Atkinson";
-  src: url("/assets/fonts/atkinson-bold.woff") format("woff");
+  src: url("/assets/fonts/atkinson-bold.woff2") format("woff2"),
+       url("/assets/fonts/atkinson-bold.woff") format("woff");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -294,7 +296,15 @@ img {
 }
 
 .post-content img {
-  border-radius: 8px;
+  border-radius: var(--radius);
+}
+
+/* A photo opening a note is a banner, not a full-height picture: it shouldn't
+   push the content below the fold. Only photos (jpg/webp): PNG diagrams keep their shape. */
+.post-content > p:first-child > img:only-child:is([src$=".jpg"], [src$=".jpeg"], [src$=".webp"]) {
+  display: block;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
 }
 
 /* Theme-aware tables (override minima's hardcoded grey backgrounds) */
@@ -350,6 +360,10 @@ table tbody tr:nth-child(2n) {
 table tbody tr:last-child td {
   border-bottom: none;
 }
+
+/* Set by tables.js: text left, numbers right (beats kramdown's inline center) */
+table .col-text { text-align: left !important; }
+table .col-num  { text-align: right !important; white-space: nowrap; }
 
 hr {
   border: none;

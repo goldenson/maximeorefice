@@ -8,15 +8,19 @@ layout: default
 <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
   <header class="post-header">
     <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
+    {%- comment -%} Index pages (/notes/, /voyages/) reuse this layout: no date there. {%- endcomment -%}
+    {%- if page.collection == "posts" %}
     <p class="post-meta">
       <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
-        Mise à jour le {{ page.last_modified_at | date: "%Y-%m-%d" }}
+        Mis à jour le {% include date-fr.html date=page.last_modified_at %}
       </time>
+      {%- if page.read_minutes %} · {{ page.read_minutes }} min de lecture{% endif -%}
       {%- if page.author -%}
       • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card"
           itemprop="name">{{ page.author | escape }}</span></span>
       {%- endif -%}
     </p>
+    {%- endif %}
   </header>
 
   <div class="post-content e-content" itemprop="articleBody">

@@ -49,8 +49,9 @@ layout: default
   <div class="book-list">
   {% for book in site.data.books %}{% if book.finished_at == nil %}
   <article class="book">
+    {%- assign cover = book.title | slugify | prepend: "/assets/images/covers/" | append: ".jpg" | thumb: 240 %}
     <a class="book-cover-link" href="{{ book.url }}" tabindex="-1" aria-hidden="true">
-      <img class="book-cover" src="/assets/images/covers/{{ book.title | slugify }}.jpg" alt="" loading="lazy" decoding="async" />
+      <img class="book-cover" src="{{ cover }}" alt="" loading="lazy" decoding="async" />
     </a>
     <div class="book-body">
       <h3 class="book-title"><a href="{{ book.url }}">{{ book.title }}</a></h3>
@@ -67,8 +68,9 @@ layout: default
   <div id="finished-books" class="book-list paginated-list">
   {% for book in finished_books %}
   <article class="book">
+    {%- assign cover = book.title | slugify | prepend: "/assets/images/covers/" | append: ".jpg" | thumb: 240 %}
     <a class="book-cover-link" href="{{ book.url }}" tabindex="-1" aria-hidden="true">
-      <img class="book-cover" src="/assets/images/covers/{{ book.title | slugify }}.jpg" alt="" loading="lazy" decoding="async" />
+      <img class="book-cover" src="{{ cover }}" alt="" loading="lazy" decoding="async" />
     </a>
     <div class="book-body">
       <h3 class="book-title"><a href="{{ book.url }}">{{ book.title }}</a></h3>

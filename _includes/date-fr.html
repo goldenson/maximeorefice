@@ -1,0 +1,7 @@
+{%- comment -%}
+  French short date: {% include date-fr.html date=page.date %} → "6 déc. 2026",
+  with month=true → "déc. 2026". One format for the whole site.
+{%- endcomment -%}
+{%- assign _months = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," -%}
+{%- assign _m = include.date | date: "%m" | plus: -1 -%}
+{%- unless include.month %}{{ include.date | date: "%-d" }} {% endunless %}{{ _months[_m] }} {{ include.date | date: "%Y" }}

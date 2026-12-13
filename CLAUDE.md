@@ -13,6 +13,7 @@ bundle install                       # install gems
 bundle exec jekyll serve             # local dev server with live reload (http://localhost:4000)
 bundle exec jekyll build             # generate static site into _site/
 bundle exec rake generate_cover_name # rename assets/images/covers/1.jpg to match the first book in _data/books.yml
+bundle exec rake thumbs              # resized WebP copies in assets/images/thumbs/ (needs ImageMagick; commit them)
 
 ruby scripts/db_setup.rb             # (re)create the trainings table in _data/database.sqlite
 bundle exec ruby scripts/daily_birthday.rb  # run the birthday Telegram bot locally (needs env vars)
@@ -25,6 +26,7 @@ There is no test suite.
 ### Jekyll site
 - **Content** lives in `_posts/` (blog posts, `YYYY-MM-DD-slug.md` with `layout: post` front matter), and top-level `*.markdown` pages (`index`, `present`, `books`, `post`, `voyages`). Permalinks use the `pretty` style.
 - **Layouts** in `_layouts/` (`default`, `home`, `page`, `post`, `book`), partials in `_includes/`, styles in `_sass/`. The `book` layout renders `_data/books.yml`: newest first, each with `started_at`, `finished_at` (empty = still reading; set it to the finish date when a book is done — there is no `finished` flag), `grade` (1–5) and `comment`. The /livres/ stats count books by `finished_at` year.
+- **Images**: photos and covers are served as WebP thumbs from `assets/images/thumbs/{240,800,1600}/` via the `thumb` filter and a post hook (`_plugins/thumbs.rb`); a missing thumb falls back to the original, so run `rake thumbs` after adding images (`generate_cover_name` does it for covers).
 - **Plugins** (see `_config.yml`): sitemap, seo-tag, relative-links, target-blank, last-modified-at, and **`jekyll_sqlite`**.
 
 ### SQLite-backed data (the non-obvious part)
