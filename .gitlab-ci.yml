@@ -32,6 +32,11 @@ build_site:
     policy: pull-push
   script:
     - bundle exec jekyll build
+    # Guard: only the website goes in _site/. Repo files (deploy config, bot scripts, docs)
+    # once got published because `exclude` in _config.yml replaces Jekyll's default list.
+    - |
+      leaked=$(cd _site && ls -d config scripts telegram vendor Dockerfile Gemfile Gemfile.lock Rakefile *.md 2>/dev/null || true)
+      if [ -n "$leaked" ]; then echo "Not part of the site, check exclude in _config.yml:"; echo "$leaked"; exit 1; fi
   artifacts:
     paths:
       - _site/
