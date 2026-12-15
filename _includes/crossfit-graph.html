@@ -48,6 +48,11 @@
     <div><dt>Par semaine</dt><dd>{{ per_week }}</dd></div>
     <div><dt title="Semaines d’affilée avec au moins {{ stats.goal }} séances">Meilleure série</dt><dd>{{ stats.years[year.name].best_streak }}&nbsp;sem.</dd></div>
     {% if forloop.first %}<div><dt title="Semaines d’affilée avec au moins {{ stats.goal }} séances">Série en cours</dt><dd>{{ stats.current_streak }}&nbsp;sem.</dd></div>{% endif %}
+    {% assign ly = stats.last_year %}{% assign this_year = today | slice: 0, 4 %}
+    {% if forloop.first and year.name == this_year and ly.to_date > 0 %}
+    {% assign m = site.time | date: "%-m" | minus: 1 %}
+    <div><dt title="{{ ly.to_date }} entraînements en {{ ly.year }} au {{ site.time | date: '%-d' }} {{ month_names[m] }}">vs {{ ly.year }} à date</dt><dd>{% if ly.diff > 0 %}+{% elsif ly.diff < 0 %}−{% endif %}{{ ly.diff | abs }}</dd></div>
+    {% endif %}
   </dl>
 <div class="heatmap">
   <div class="heatmap-months">
