@@ -98,15 +98,15 @@ birthday_job:
 
 crossfit_job:
   stage: scheduled_task
+  # Mirrors the last 30 days of Resawod bookings into _data/database.sqlite and
+  # commits it ("update trainings"), which triggers a build + deploy.
+  # Schedule it after the usual class time (SCHEDULE_TASK=crossfit).
   variables:
-    TELEGRAM_CROSSFIT_TOKEN: $TELEGRAM_CROSSFIT_TOKEN
-    CROSSFIT_CHAT_ID: $CROSSFIT_CHAT_ID
+    RESAWOD_REFRESH_TOKEN: $RESAWOD_REFRESH_TOKEN
     GITLAB_PUSH_TOKEN: $GITLAB_PUSH_TOKEN
   script:
-    - bundle exec ruby scripts/crossfit_bot.rb
-    - bundle exec ruby scripts/publish_training_update.rb
-  timeout: 1h
-  allow_failure: true
+    - bundle exec ruby scripts/sync_trainings.rb
+  timeout: 10m
   rules:
     - if: '$SCHEDULE_TASK == "crossfit"'
       when: on_success

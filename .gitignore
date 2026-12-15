@@ -7,5 +7,4 @@ vendor
 .env
 scratch
 
-# CrossFit bot answer handed to scripts/publish_training_update.rb
 tmp/
