@@ -85,6 +85,10 @@
   stroke-width: 1.5px;
 }
 
+.pin-hit {
+  fill: transparent;
+}
+
 a:hover .pin-done,
 a:focus-visible .pin-done {
   fill: var(--foreground);

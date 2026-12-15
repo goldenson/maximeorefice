@@ -3,6 +3,7 @@
   Map: equirectangular, 1000 units wide, lat 75 to -58 (same projection as _includes/world-land.svg):
     x = (lon + 180) * 1000/360,  y = (75 - lat) * 1000/360
   Two views of the same drawing (world, Europe & Méditerranée), switched with radio buttons, no JS.
+  Linked pins sit on an invisible, twice-as-wide circle (.pin-hit), an easier target on touch screens.
 {%- endcomment -%}
 {%- assign trips = site.data.travels.done -%}
 {%- assign wishlist = site.data.travels.wishlist -%}
@@ -50,7 +51,7 @@
     {%- assign x = p.coords[1] | plus: 180 | times: k | round: 1 -%}
     {%- assign y = 75 | minus: p.coords[0] | times: k | round: 1 -%}
     {%- assign href = p.note -%}
-    {%- if href %}<a href="{{ href }}">{% endif -%}
+    {%- if href %}<a href="{{ href }}"><circle class="pin-hit" cx="{{ x }}" cy="{{ y }}" r="HIT_R"><title>{{ p.name }}, {{ p.date | slice: 0, 4 }}</title></circle>{% endif -%}
     <circle class="pin pin-done" cx="{{ x }}" cy="{{ y }}" r="PIN_R"><title>{{ p.name }}, {{ p.date | slice: 0, 4 }}</title></circle>
     {%- if href %}</a>{% endif -%}
   {%- endfor -%}
@@ -66,11 +67,11 @@
   </div>
   <svg class="travel-map-view travel-map-view-world" viewBox="0 0 1000 369.4" role="img" aria-label="Carte du monde des voyages">
     <use href="#world-land" class="land" />
-    {{ pins | replace: "PIN_R", "7" }}
+    {{ pins | replace: "PIN_R", "7" | replace: "HIT_R", "14" }}
   </svg>
   <svg class="travel-map-view travel-map-view-europe" viewBox="427.8 47.2 247.2 91.7" role="img" aria-label="Carte Europe et Méditerranée des voyages">
     <use href="#world-land" class="land" />
-    {{ pins | replace: "PIN_R", "1.8" }}
+    {{ pins | replace: "PIN_R", "1.8" | replace: "HIT_R", "4" }}
   </svg>
   <p class="travel-map-legend">
     <span><i class="dot dot-done"></i> visité</span>
