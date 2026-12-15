@@ -8,7 +8,7 @@
   {%- assign tag = "div" %}{% if t.note %}{% assign tag = "a" %}{% endif %}
   <li>
     <{{ tag }} class="travel-card"{% if t.note %} href="{{ t.note }}"{% endif %}>
-      <img src="{{ t.image | thumb: 800 | relative_url }}" alt="" loading="lazy" decoding="async">
+      <img src="{{ t.image | thumb: 800 | relative_url }}" srcset="{{ t.image | thumb: 480 }} 480w, {{ t.image | thumb: 800 }} 800w" sizes="(max-width: 600px) 50vw, 250px" alt="" loading="lazy" decoding="async">
       <span class="travel-card-text">
         <span class="travel-card-title"><span aria-hidden="true">{{ t.flag }}</span> {{ t.name }}
           {%- if t.caption %}<span class="travel-card-caption">{{ t.caption }}</span>{% endif -%}

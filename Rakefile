@@ -21,11 +21,11 @@ end
 
 # Resized WebP copies of the photos, served by the `thumb` filter / _plugins/thumbs.rb.
 # Needs ImageMagick locally (brew install imagemagick). Only (re)builds missing or outdated thumbs.
-#   covers -> 240px (shown at 64–96px), posts -> 800px (cards) and 1600px (articles)
+#   covers -> 240px (shown at 64–96px), posts -> 480/800px (cards, srcset) and 1600px (articles)
 task :thumbs do
   jobs = {
     "assets/images/covers" => [240],
-    "assets/images/posts" => [800, 1600]
+    "assets/images/posts" => [480, 800, 1600]
   }
   count = 0
 

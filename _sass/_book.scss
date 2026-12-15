@@ -47,7 +47,7 @@
 }
 
 .book-body {
-  max-width: 62ch;
+  max-width: 38em;
 
   p { margin-bottom: 0; }
 }
@@ -76,7 +76,7 @@
   letter-spacing: 0.05em;
 
   .on { color: var(--accent); }
-  .off { color: var(--surface-2); }
+  .off { color: var(--border-strong); }
 }
 
 .book-comment {

@@ -8,7 +8,7 @@ module Jekyll
   # so nothing ever breaks: it's just heavier.
   module Thumbs
     ROOT = "assets/images"
-    SIZES = [240, 800, 1600].freeze
+    SIZES = [240, 480, 800, 1600].freeze
 
     def self.path_for(site, src, width)
       return src unless src.is_a?(String)
@@ -27,12 +27,66 @@ module Jekyll
       end
     end
 
+    # [width, height] read from the file header (JPEG, PNG, WebP), or nil.
+    # Pure Ruby so the CI image needs no extra gem.
+    def self.dimensions(site, src)
+      path = File.join(site.source, src.to_s.sub(%r{\A/}, ""))
+      return unless src.to_s.start_with?("/") && File.file?(path)
+
+      File.open(path, "rb") do |f|
+        head = f.read(30) || ""
+        if head.start_with?("\x89PNG".b)
+          head[16, 8].unpack("NN")
+        elsif head.start_with?("RIFF".b) && head[8, 4] == "WEBP"
+          webp_dimensions(head)
+        elsif head.start_with?("\xFF\xD8".b)
+          jpeg_dimensions(f)
+        end
+      end
+    rescue StandardError
+      nil
+    end
+
+    def self.webp_dimensions(head)
+      case head[12, 4]
+      when "VP8 " then head[26, 4].unpack("vv").map { |v| v & 0x3fff }
+      when "VP8L"
+        b = head[21, 4].unpack1("V")
+        [(b & 0x3fff) + 1, ((b >> 14) & 0x3fff) + 1]
+      when "VP8X"
+        w = head[24, 3].unpack("C3")
+        h = head[27, 3].unpack("C3")
+        [w[0] | (w[1] << 8) | (w[2] << 16), h[0] | (h[1] << 8) | (h[2] << 16)].map { |v| v + 1 }
+      end
+    end
+
+    def self.jpeg_dimensions(f)
+      f.seek(2)
+      loop do
+        marker = f.read(2) or return
+        return unless marker.getbyte(0) == 0xFF
+
+        type = marker.getbyte(1)
+        length = f.read(2).unpack1("n")
+        if (0xC0..0xCF).cover?(type) && ![0xC4, 0xC8, 0xCC].include?(type)
+          height, width = f.read(5).unpack("xnn")
+          return [width, height]
+        end
+        f.seek(length - 2, IO::SEEK_CUR)
+      end
+    end
+
     # Images written in markdown (![alt](/assets/images/posts/x.jpg)): serve the
-    # 1600px WebP and load lazily, except the first one (often above the fold).
+    # 1600px WebP with its dimensions, and load lazily except the first one
+    # (often above the fold).
     def self.rewrite_html(site, html)
       first = true
       html.gsub(/<img\b[^>]*>/) do |tag|
         tag = tag.sub(/\bsrc="([^"]+)"/) { %(src="#{path_for(site, Regexp.last_match(1), 1600)}") }
+        # width/height let the browser reserve the space: no layout jump on load
+        if !tag.include?("width=") && (dims = dimensions(site, tag[/\bsrc="([^"]+)"/, 1]))
+          tag = tag.sub("<img", %(<img width="#{dims[0]}" height="#{dims[1]}"))
+        end
         unless tag.include?("loading=")
           tag = tag.sub("<img", first ? %(<img decoding="async") : %(<img loading="lazy" decoding="async"))
         end

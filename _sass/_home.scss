@@ -3,7 +3,7 @@
   padding-top: var(--space-6);
   margin-bottom: var(--space-7);
 
-  > p { max-width: 60ch; }
+  > p { max-width: 36em; }
 }
 
 .hello {
@@ -126,4 +126,29 @@
     grid-template-columns: 1fr;
     gap: 0;
   }
+}
+
+/* ---------- 404 / hors ligne ---------- */
+.empty-state {
+  padding: var(--space-8) 0 var(--space-7);
+  max-width: 34rem;
+}
+
+.empty-state-code {
+  margin-bottom: var(--space-2);
+  color: var(--accent-text);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.empty-state-title {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-3xl);
+}
+
+.empty-state-text {
+  color: var(--muted);
+  font-size: var(--text-lg);
 }

@@ -1,0 +1,26 @@
+{%- comment -%}
+  End of a note: up to 3 other notes of the same topic (newest first), and a link
+  to the full list, so a reader has somewhere to go next. Travel notes point to /voyages/.
+{%- endcomment -%}
+{%- if page.collection == "posts" and page.topic -%}
+{%- assign related = site.posts | where: "topic", page.topic | where_exp: "p", "p.url != page.url" -%}
+{%- if related.size > 0 -%}
+{%- if page.topic == "Travel" -%}
+  {%- assign all_url = "/voyages/" -%}{%- assign all_label = "Tous les voyages" -%}{%- assign heading = "Autres carnets" -%}
+{%- else -%}
+  {%- assign all_url = "/notes/" -%}{%- assign all_label = "Toutes les notes" -%}{%- assign heading = "À lire aussi" -%}
+{%- endif %}
+<nav class="related" aria-labelledby="related-title">
+  <h2 id="related-title" class="related-title">{{ heading }}</h2>
+  <ul class="post-list">
+    {%- for post in related limit: 3 %}
+    <li class="post-item">
+      <a class="post-item-link" href="{{ post.url }}">{{ post.title }}</a>
+      <span class="post-item-meta">{% include date-fr.html date=post.date month=true %} · {{ post.read_minutes }} min</span>
+    </li>
+    {%- endfor %}
+  </ul>
+  <a class="related-all" href="{{ all_url }}">{{ all_label }} →</a>
+</nav>
+{%- endif -%}
+{%- endif -%}

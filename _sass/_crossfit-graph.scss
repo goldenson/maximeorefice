@@ -159,7 +159,7 @@ $heat-month-col: calc((53 * (#{$heat-cell} + #{$heat-gap})) / 12);
 .heatmap-competitions {
   margin: 0 0 var(--space-5);
 
-  h4 {
+  h3 {
     margin: 0 0 var(--space-2);
     font-size: var(--text-xs);
     font-style: normal;

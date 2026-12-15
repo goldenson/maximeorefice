@@ -28,7 +28,28 @@ relative_links:
   enabled: true
   collections: true
 
-exclude: ["Rakefile", "tmp"]
+# Setting `exclude` replaces Jekyll's default list, so it is repeated here.
+# Everything that isn't the website (deploy config, bots, docs) stays out of _site/.
+exclude:
+  # Jekyll defaults
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/
+  # repo, not site
+  - Rakefile
+  - tmp
+  - scratch
+  - config
+  - scripts
+  - telegram
+  - Dockerfile
+  - README.md
+  - CLAUDE.md
+  - LICENSE
 
 sqlite:
   - data: trainings
@@ -37,3 +58,6 @@ sqlite:
   - data: health
     file: _data/database.sqlite
     query: SELECT * from health ORDER BY date ASC;
+
+sass:
+  style: compressed

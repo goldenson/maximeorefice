@@ -12,7 +12,7 @@ document.querySelectorAll(".page-content table").forEach((table) => {
 // Align columns by content: text left, numbers (kg, times, dates, scores) right,
 // so values line up and compare at a glance. Overrides the centered alignment
 // kramdown writes inline from `:---:` separators.
-const NUMERIC = /^[≤≥<>~≈+-]?\s*\d[\d\s'’",.:/h-]*\s*(kg|lb|lbs|%|min|s|km|m|reps?|cal)?$/i;
+const NUMERIC = /^[≤≥<>~≈+-]?\s*[€$£]?\s*\d[\d\s'’",.:/h-]*\s*(kg|lb|lbs|%|min|s|km|m|reps?|cal|€|\$|£|chf|eur|usd)?$/i;
 
 document.querySelectorAll(".page-content table").forEach((table) => {
   const rows = Array.from(table.querySelectorAll("tbody tr"));
