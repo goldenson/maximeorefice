@@ -21,7 +21,8 @@ document.querySelectorAll(".page-content table").forEach((table) => {
 
   for (let c = 0; c < columns; c++) {
     const cells = rows.map((r) => r.cells[c]).filter(Boolean);
-    const filled = cells.filter((cell) => cell.textContent.trim() !== "");
+    // placeholders ("", "€", "$", "-", "?") don't decide the column type
+    const filled = cells.filter((cell) => !/^[\s€$£?–—-]*$/.test(cell.textContent));
     const numeric = filled.length > 0 && filled.every((cell) => NUMERIC.test(cell.textContent.trim()));
     const align = numeric ? "num" : "text";
 
