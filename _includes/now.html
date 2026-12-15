@@ -1,5 +1,5 @@
 {%- comment -%}
-  "En ce moment" on the home page: current book(s), this year's CrossFit, latest note, as three quiet lines.
+  "En ce moment" on the home page: current book(s), this year's CrossFit, next or last trip, latest note, as quiet lines.
   Everything comes from site data, so it stays current without edits.
 {%- endcomment -%}
 {%- assign month_names = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," -%}
@@ -12,6 +12,10 @@
 {%- assign past_trainings = site.data.trainings | where_exp: "t", "t.date <= today" -%}
 {%- assign year_count = past_trainings | where: "showup", 1 | where_exp: "t", "t.date contains this_year" | size -%}
 {%- assign streak = site.data.training_stats.current_streak -%}
+
+{%- assign this_month = site.time | date: "%Y-%m" -%}
+{%- assign next_trip = site.data.travels.booked | where_exp: "t", "t.date >= this_month" | sort: "date" | first -%}
+{%- assign last_trip = site.data.travels.done | sort: "date" | last -%}
 
 {%- assign latest = site.posts | first -%}
 
@@ -37,6 +41,11 @@
         <a href="/2023/02/24/crossfit/">{{ year_count }} entraînements en {{ this_year }}</a>
         {%- if streak > 0 %} <span class="now-sub" title="Semaines d’affilée avec au moins {{ site.data.training_stats.goal }} séances">· série de {{ streak }} semaine{% if streak > 1 %}s{% endif %}</span>{% endif %}
       </dd>
+    </div>
+    <div class="now-row">
+      {%- if next_trip %}{% assign trip = next_trip %}<dt>Prochain voyage</dt>{% else %}{% assign trip = last_trip %}<dt>Dernier voyage</dt>{% endif %}
+      {%- assign tm = trip.date | slice: 5, 2 | plus: -1 %}
+      <dd><a href="{{ trip.note | default: '/voyages/' }}"><span aria-hidden="true">{{ trip.flag }}</span> {{ trip.name }}</a> <span class="now-sub">— {{ month_names[tm] }} {{ trip.date | slice: 0, 4 }}</span></dd>
     </div>
     <div class="now-row">
       <dt>Dernière note</dt>

@@ -19,10 +19,7 @@
   margin-bottom: var(--space-5);
 }
 
-.accent-text {
-  color: var(--accent-text);
-  font-weight: 700;
-}
+.nowrap { white-space: nowrap; }
 
 .home-links {
   display: flex;
@@ -119,6 +116,7 @@
 
 .now-sub {
   color: var(--muted);
+  white-space: nowrap;
 }
 
 @media (max-width: 600px) {
