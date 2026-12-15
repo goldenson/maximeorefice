@@ -28,6 +28,7 @@ There is no test suite.
 ### Jekyll site
 - **Content** lives in `_posts/` (blog posts, `YYYY-MM-DD-slug.md` with `layout: post` front matter), and top-level `*.markdown` pages (`index`, `present`, `books`, `post`, `voyages`). Permalinks use the `pretty` style.
 - **Layouts** in `_layouts/` (`default`, `home`, `page`, `post`, `book`), partials in `_includes/`, styles in `_sass/`. The `book` layout renders `_data/books.yml`: newest first, each with `started_at`, `finished_at` (empty = still reading; set it to the finish date when a book is done — there is no `finished` flag), `grade` (1–5) and `comment`. The /livres/ stats count books by `finished_at` year.
+- **Note titles** are written with a leading emoji (`title: "🇮🇹 Roma"`); `_plugins/title_emoji.rb` splits it into `post.emoji` at build time, so headings, `<title>`, share previews and RSS get the plain title and only the note lists show the emoji. Keep writing titles that way: editing front matter to move it would bump every note's "Mis à jour le" date (from git).
 - **Images**: photos and covers are served as WebP thumbs from `assets/images/thumbs/{240,480,800,1600}/` via the `thumb` filter and a post hook (`_plugins/thumbs.rb`); a missing thumb falls back to the original, so run `rake thumbs` after adding images (`generate_cover_name` does it for covers).
 - **Plugins** (see `_config.yml`): sitemap, seo-tag, relative-links, target-blank, last-modified-at, and **`jekyll_sqlite`**.
 

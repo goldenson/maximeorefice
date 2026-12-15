@@ -423,6 +423,13 @@ hr {
   text-decoration-color: transparent;
 }
 
+/* The emoji split off the note title (_plugins/title_emoji.rb): a fixed-width
+   column, so the titles line up whatever the emoji's width. */
+.post-item-emoji {
+  display: inline-block;
+  width: 1.75em;
+}
+
 .post-item-meta {
   color: var(--muted);
   font-size: var(--text-sm);

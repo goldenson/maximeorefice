@@ -29,7 +29,7 @@ title: Notes de Max
   <ul class="post-list">
     {% for post in topic_posts %}
     <li class="post-item">
-      <a class="post-item-link" href="{{ post.url }}">{{ post.title }}</a>
+      <a class="post-item-link" href="{{ post.url }}">{% if post.emoji %}<span class="post-item-emoji" aria-hidden="true">{{ post.emoji }}</span>{% endif %}{{ post.title }}</a>
       <span class="post-item-meta">
         <time datetime="{{ post.date | date_to_xmlschema }}">{% include date-fr.html date=post.date month=true %}</time>
         · {{ post.read_minutes }} min{% if post.language == "en" %} · <span title="En anglais">🇬🇧</span>{% endif %}

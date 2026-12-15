@@ -15,7 +15,7 @@
   <ul class="post-list">
     {%- for post in related limit: 3 %}
     <li class="post-item">
-      <a class="post-item-link" href="{{ post.url }}">{{ post.title }}</a>
+      <a class="post-item-link" href="{{ post.url }}">{% if post.emoji %}<span class="post-item-emoji" aria-hidden="true">{{ post.emoji }}</span>{% endif %}{{ post.title }}</a>
       <span class="post-item-meta">{% include date-fr.html date=post.date month=true %} · {{ post.read_minutes }} min</span>
     </li>
     {%- endfor %}
